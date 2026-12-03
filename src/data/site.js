@@ -103,7 +103,7 @@ export const site = {
         '/images/tuto.jpg'
       ],
       tags: ['C#', '.NET', 'SQL Server', 'HTML', 'CSS', 'JavaScript'],
-      link: 'https://github.com/JorgeAguirre203/PRACTICAS'
+      link: 'https://github.com/JorgeAguirre203/Sistema_De_Descarga_Masiva_SAT'
     },
     {
       id: 'monitoreo-vial',
