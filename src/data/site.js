@@ -1,17 +1,35 @@
-
 export const site = {
   name: 'Jorge Aguirre',
   short: 'JA.',
-  role: 'Desarrollador de software',
+  role: 'Ingeniero de software',
   description:
-    'Portafolio profesional de Jorge Aguirre. Desarrollador interesado en aplicaciones web, backend, automatización y bases de datos.',
+    'Portafolio profesional de Jorge Aguirre. Ingeniero de software enfocado en desarrollo web, backend, automatización y bases de datos.',
 
   email: 'mainkindred823@gmail.com',
-  github: 'https://github.com/mainkindred823',
+  github: 'https://github.com/JorgeAguirre203',
+
+  bio: {
+    eyebrow: '01 — BIOGRAFÍA',
+    title: 'Sobre mí',
+    subtitle: 'Imagen de mi ciudad.',
+    image: '/images/Banqueta.jpg',
+    imageAlt: 'Banqueta con árboles y flores rojas en un día lluvioso en Los Mochis, Sinaloa',
+    imageCaption: 'Los Mochis, Sinaloa · México',
+    paragraphs: [
+      'Soy Jorge Aguirre, ingeniero de software egresado de la Universidad Autónoma de Sinaloa. Me enfoco en construir aplicaciones web, servicios backend , nube entre otros.',
+      'Tengo experiencia desarrollando soluciones a la medida para negocios y proyectos técnicos: desde sistemas autónomos en C# y .NET para descarga masiva de CFDI ante el SAT, hasta aplicaciones web con React, Angular, Astro, Python y FastAPI respaldadas por bases de datos relacionales e infraestructura en la nube.',
+      'Me gusta resolver problemas técnicos de forma metódica, limpiar código heredado o desordenado y seguir creciendo en entornos de producción reales.'
+    ],
+    highlights: [
+      { label: 'Formación', value: 'Ing. de Software · UAS' },
+      { label: 'Especialidad', value: 'Backend, Web & Datos' },
+      { label: 'Ubicación', value: 'Los Mochis, Sinaloa' },
+      { label: 'Modalidad', value: 'Remoto / Presencial' }
+    ]
+  },
 
   about: [
     'Soy desarrollador de software enfocado en crear aplicaciones y soluciones tecnológicas funcionales, eficientes y bien estructuradas.',
-
     'Me interesa especialmente el desarrollo backend, las aplicaciones web, la automatización de procesos y la administración de bases de datos. Siempre estoy aprendiendo nuevas tecnologías y buscando mejorar mis habilidades.'
   ],
 
