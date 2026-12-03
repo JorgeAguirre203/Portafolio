@@ -60,7 +60,7 @@ export const site = {
     // Guarda los audios en public/audio/ y pon la ruta en src.
     // start y end son los segundos del fragmento que se reproduce.
     songs: [
-      { title: 'Mi canción', artist: 'Artista', src: '/audio/tiger.mp3', start: 45, end: 75 },
+      { title: 'Eye of The Tiger', artist: 'Survivor', cover: '/images/eye-tiger.jpg', src: '/audio/tiger.mp3', start: 45, end: 75 },
       { title: '[Nombre de la canción]', artist: '[Artista]', src: '', start: 0, end: 30 },
       { title: '[Nombre de la canción]', artist: '[Artista]', src: '', start: 0, end: 30 }
     ],

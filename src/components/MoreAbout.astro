@@ -49,7 +49,17 @@ const { more } = site;
                 <rect x="14" y="5" width="4" height="14" rx="1" />
               </svg>
             </button>
-
+            <div class="song-cover" aria-hidden="true">
+              {song.cover ? (
+                <img src={song.cover} alt="" loading="lazy" decoding="async" />
+              ) : (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18V6l11-2v12" />
+                  <circle cx="6.5" cy="18" r="2.5" />
+                  <circle cx="17.5" cy="16" r="2.5" />
+                </svg>
+              )}
+            </div>
             <div class="song-info">
               <strong>{song.title}</strong>
               <span>{song.artist}</span>
@@ -333,7 +343,7 @@ const { more } = site;
   .song {
     --p: 0;
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
     align-items: center;
     gap: 14px;
     padding: 14px 0;
@@ -341,6 +351,32 @@ const { more } = site;
   }
 
   .song:last-child { border-bottom: 1px solid var(--line); }
+
+    .song-cover {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: clamp(8px, 1.2vw, 12px);
+    border: 1px solid var(--line);
+    background: var(--bg-solid);
+    color: var(--muted);
+    transition: outline-color 0.2s ease;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+
+  .song-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .song.is-playing .song-cover { outline-color: var(--accent); }
+
+  :global(:root[data-theme='terminal']) .song-cover { border-radius: 0; }
 
   .song-play {
     width: 42px;
