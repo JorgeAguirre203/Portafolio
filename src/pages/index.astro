@@ -1,296 +1,95 @@
 ---
+import Hero from '../components/Hero.astro';
 import { site } from '../data/site.js';
-import '../styles/portfolio.css';
-const year = new Date().getFullYear();
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="minimal">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ffffff" />
-    <title>{site.name} — Software Developer</title>
+    <title>{site.name} — Ingeniero de software</title>
     <meta name="description" content={site.description} />
-
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&family=Orbitron:wght@500;700&family=JetBrains+Mono:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap"
       rel="stylesheet"
     />
   </head>
-
   <body>
-    <!-- NAVIGATION -->
-    <header class="navigation">
-      <a href="#inicio" class="brand">
-        <span class="brand-icon">J</span>
-        <span>{site.name}</span>
-      </a>
-
+    <header class="top">
+      <a href="#inicio" class="brand">{site.name}</a>
       <nav>
-        <a href="#inicio" class="active">INICIO</a>
-        <a href="#sobre-mi">ACERCA DE</a>
-        <a href="#proyectos">PROYECTOS</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#contacto">Contacto</a>
       </nav>
-
-      <a href="#contacto" class="contact-nav">
-        HABLEMOS <span>↗</span>
-      </a>
     </header>
-
     <main>
-      <!-- HERO -->
-      <section class="hero" id="inicio">
-        <div class="hero-meta">
-          <div>
-            <span class="meta-dot"></span>
-            DISPONIBLE PARA NUEVAS OPORTUNIDADES
-          </div>
-
-          <span>PORTAFOLIO / 2026</span>
-        </div>
-
-        <div class="hero-grid">
-          <!-- LEFT -->
-          <div class="hero-copy">
-            <p class="overline">
-              SOFTWARE ENGINEER <span>—</span> MEXICO
-            </p>
-
-            <h1>
-              CREATING<br />
-              <span class="outline">DIGITAL</span><br />
-              <span class="accent-word">SYSTEMS.</span>
-            </h1>
-
-            <p class="hero-description">
-              Desarrollo soluciones digitales, aplicaciones web y
-              sistemas que conectan tecnología con ideas.
-            </p>
-
-            <div class="hero-buttons">
-              <a href="#proyectos" class="primary-button">
-                EXPLORAR TRABAJO <span>↗</span>
-              </a>
-
-              <a href="#sobre-mi" class="secondary-button">
-                DESCUBRIR MÁS <span>↓</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- RIGHT: ABSTRACT DIGITAL OBJECT -->
-          <div class="visual-stage">
-            <div class="visual-label top-label">
-              <span>FIG. 001</span>
-              <span>ABSTRACT ENGINEERING</span>
-            </div>
-
-            <div class="visual-grid"></div>
-
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
-            <div class="orbit orbit-three"></div>
-
-            <div class="object" id="object">
-              <div class="object-glow"></div>
-
-              <div class="object-ring ring-one"></div>
-              <div class="object-ring ring-two"></div>
-              <div class="object-ring ring-three"></div>
-
-              <div class="core">
-                <div class="core-inner">
-                  <span class="core-symbol">&lt;/&gt;</span>
-                  <span class="core-caption">BUILD / CREATE</span>
-                </div>
-              </div>
-
-              <div class="floating-node node-one">
-                <span>01</span>
-              </div>
-
-              <div class="floating-node node-two">
-                <span>■</span>
-              </div>
-
-              <div class="floating-node node-three">
-                <span>+</span>
-              </div>
-            </div>
-
-            <div class="visual-label bottom-label">
-              <span>IDEAS INTO SYSTEMS</span>
-              <span>01 — 04</span>
-            </div>
-
-            <div class="coordinate">
-              A 02.801 · H 16.32
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-footer">
-          <span>DESIGNING / DEVELOPING / INNOVATING</span>
-
-          <a href="#sobre-mi">
-            SCROLL TO EXPLORE
-            <span class="scroll-arrow">↓</span>
-          </a>
-
-          <span>© {year} — JA.</span>
-        </div>
-      </section>
-
-      <!-- MARQUEE -->
-      <div class="marquee">
-        <div class="marquee-track">
-          {Array.from({ length: 2 }).map(() => (
-            <span>
-              SOFTWARE DEVELOPMENT <i>✳</i>
-              BACKEND ENGINEERING <i>✳</i>
-              CREATIVE TECHNOLOGY <i>✳</i>
-              DIGITAL EXPERIENCES <i>✳</i>
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <!-- ABOUT -->
-      <section class="about-section" id="sobre-mi">
-        <div class="section-index">01 / ABOUT ME</div>
-
-        <div class="about-content">
-          <p class="section-eyebrow">A LITTLE ABOUT MYSELF</p>
-
-          <h2>
-            I BUILD THINGS<br />
-            THAT <span>MATTER.</span>
-          </h2>
-
-          <div class="about-text">
-            {site.about.map((paragraph) => (
-              <p>{paragraph}</p>
-            ))}
-          </div>
-        </div>
-
-        <div class="about-decoration">
-          <span>J.</span>
-        </div>
-      </section>
-
-      <!-- PROJECTS -->
-      <section class="projects-section" id="proyectos">
-        <div class="section-index">02 / SELECTED WORK</div>
-
-        <div class="projects-heading">
-          <div>
-            <p class="section-eyebrow">MY RECENT WORK</p>
-            <h2>SELECTED <span>PROJECTS.</span></h2>
-          </div>
-
-          <span class="projects-count">
-            0{site.projects.length} — PROJECTS
-          </span>
-        </div>
-
-        <div class="project-list">
-          {site.projects.map((project, index) => (
-            <article class="project-row">
-              <span class="project-number">
-                0{index + 1}
-              </span>
-
-              <div class="project-main">
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-
-                <div class="project-tags">
-                  {project.tags.map((tag) => (
-                    <span>{tag}</span>
-                  ))}
-                </div>
-              </div>
-
-              <span class="project-year">{project.year}</span>
-
-              {project.link && (
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-arrow"
-                  aria-label={`Ver ${project.title}`}
-                >
-                  ↗
-                </a>
-              )}
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <!-- CONTACT -->
-      <section class="contact-section" id="contacto">
-        <span class="section-index">03 / LET'S CONNECT</span>
-
-        <p class="section-eyebrow">HAVE AN IDEA?</p>
-
-        <h2>
-          LET'S BUILD<br />
-          <span>SOMETHING.</span>
-        </h2>
-
-        <a href={`mailto:${site.email}`} class="contact-button">
-          GET IN TOUCH <span>↗</span>
-        </a>
-
-        <div class="contact-links">
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-          <a href={site.github} target="_blank" rel="noopener noreferrer">
-            GITHUB ↗
-          </a>
-        </div>
-      </section>
+      <Hero />
     </main>
-
-    <footer>
-      <span>JA. — {site.name}</span>
-      <span>DESIGNED & DEVELOPED WITH PURPOSE.</span>
-      <span>© {year}</span>
-    </footer>
-
-    <script>
-      const object = document.querySelector('#object') as HTMLElement;
-
-      if (object && window.matchMedia('(pointer: fine)').matches) {
-        window.addEventListener('pointermove', (event) => {
-          const x = (event.clientX / window.innerWidth - 0.5) * 2;
-          const y = (event.clientY / window.innerHeight - 0.5) * 2;
-
-          object.style.setProperty('--move-x', `${x * 12}px`);
-          object.style.setProperty('--move-y', `${y * 12}px`);
-        });
-      }
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12 }
-      );
-
-      document
-        .querySelectorAll('.project-row, .about-content, .projects-heading, .contact-section')
-        .forEach((element) => observer.observe(element));
-    </script>
   </body>
 </html>
+
+<style is:global>
+  /* Tokens de cada estilo. Los componentes solo usan estas variables. */
+  :root, :root[data-theme='minimal'] {
+    --bg: #ffffff; --bg-solid: #ffffff; --ink: #14181f; --muted: #5d6573;
+    --accent: #1e6391; --line: #dfe3e9;
+    --fd: 'Bricolage Grotesque', system-ui, sans-serif; --fb: 'Hanken Grotesk', system-ui, sans-serif; --fw: 700;
+    --r: 999px; --bd: 0; --sh: none; --btn-bg: #1e6391; --btn-ink: #fff;
+  }
+  :root[data-theme='neo'] {
+    --bg: radial-gradient(rgba(17,17,17,.28) 1.2px, transparent 1.5px) 0 0 / 18px 18px, #ffd23f;
+    --bg-solid: #ffd23f; --ink: #111; --muted: #222; --accent: #ff5ca8; --line: #111;
+    --fd: 'Space Grotesk', system-ui, sans-serif; --fb: 'Space Grotesk', system-ui, sans-serif; --fw: 700;
+    --r: 6px; --bd: 3px solid #111; --sh: 5px 5px 0 #111; --btn-bg: #fff; --btn-ink: #111;
+  }
+  :root[data-theme='y2k'] {
+    --bg: linear-gradient(135deg, #d9e6ff, #f5d9ff 50%, #d3fff3); --bg-solid: #f1e4ff;
+    --ink: #2a1b5e; --muted: #5a4a8c; --accent: #ff4fd8; --line: rgba(120,80,255,.35);
+    --fd: 'Orbitron', system-ui, sans-serif; --fb: 'Orbitron', system-ui, sans-serif; --fw: 700;
+    --r: 999px; --bd: 2px solid #fff; --sh: 0 6px 20px rgba(120,80,255,.4);
+    --btn-bg: linear-gradient(180deg, #ffffff, #c9b8ff); --btn-ink: #2a1b5e;
+  }
+  :root[data-theme='terminal'] {
+    --bg: #0a0f0b; --bg-solid: #0a0f0b; --ink: #c9f7d3; --muted: #6fae82;
+    --accent: #39ff88; --line: rgba(57,255,136,.35);
+    --fd: 'JetBrains Mono', ui-monospace, monospace; --fb: 'JetBrains Mono', ui-monospace, monospace; --fw: 700;
+    --r: 0; --bd: 1px solid #39ff88; --sh: none; --btn-bg: transparent; --btn-ink: #39ff88;
+  }
+  :root[data-theme='editorial'] {
+    --bg: #f5f2ec; --bg-solid: #f5f2ec; --ink: #1a1a1a; --muted: #5b5750;
+    --accent: #b3263a; --line: #d8d3c8;
+    --fd: 'Fraunces', Georgia, serif; --fb: 'Fraunces', Georgia, serif; --fw: 600;
+    --r: 2px; --bd: 0; --sh: none; --btn-bg: #1a1a1a; --btn-ink: #f5f2ec;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: var(--fb);
+    transition: color 0.3s;
+  }
+  .top {
+    height: 76px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 5vw, 48px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .top a { color: var(--ink); text-decoration: none; }
+  .brand { font-family: var(--fd); font-weight: var(--fw); font-size: 1.1rem; letter-spacing: -0.02em; }
+  .top nav { display: flex; gap: clamp(16px, 3vw, 32px); font-size: 0.95rem; }
+  .top nav a { color: var(--muted); transition: color 0.2s; }
+  .top nav a:hover { color: var(--ink); }
+  @media (max-width: 520px) { .top nav a:nth-child(2) { display: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>

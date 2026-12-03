@@ -1,0 +1,312 @@
+---
+import { site } from '../data/site.js';
+
+const github = 'https://github.com/JorgeAguirre203';
+// Cada estilo = un tramo de la espiral. `color` es el color de sus pétalos.
+const themes = [
+  { id: 'minimal', name: 'Minimal', color: '#2c7bb0' },
+  { id: 'neo', name: 'Neobrutalismo', color: '#ff5ca8' },
+  { id: 'y2k', name: 'Y2K', color: '#b57cff' },
+  { id: 'terminal', name: 'Terminal', color: '#39ff88' },
+  { id: 'editorial', name: 'Editorial', color: '#b3263a' },
+];
+---
+
+<section class="hero" id="inicio">
+  <p class="status">
+    <span class="dot" aria-hidden="true"></span>
+    Disponible para primer empleo o prácticas
+  </p>
+
+  <div class="stage" data-themes={JSON.stringify(themes)}>
+    <canvas aria-label="Espiral 3D: haz clic en un tramo para cambiar el estilo de la página"></canvas>
+    <div class="hole">
+      <h1>Jorge<br />Aguirre</h1>
+      <p class="role">Ingeniero de software</p>
+    </div>
+  </div>
+
+  <div class="styles" role="group" aria-label="Estilo de la página">
+    {themes.map((t) => (
+      <button type="button" aria-pressed="false" style={`--c:${t.color}`}>
+        <i aria-hidden="true"></i>{t.name}
+      </button>
+    ))}
+  </div>
+
+  <div class="foot">
+    <p class="lead">
+      Recién egresado, enfocado en desarrollo web y en la nube. Elige un estilo
+      en la espiral y la página se rediseña al instante.
+    </p>
+    <div class="actions">
+      <a class="btn" href="#proyectos">Ver proyectos</a>
+      <a class="link" href={`mailto:${site.email}`}>Escribirme</a>
+      <a class="link" href={github} target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import * as THREE from 'three';
+  import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+
+  const stage = document.querySelector('.stage') as HTMLElement;
+  const themes = JSON.parse(stage.dataset.themes as string);
+  const buttons = [...document.querySelectorAll('.styles button')];
+  let current = 0;
+
+  function apply(i: number) {
+    current = i;
+    document.documentElement.dataset.theme = themes[i].id;
+    buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+    stage.dispatchEvent(new CustomEvent('themechange'));
+  }
+  buttons.forEach((b, i) => b.addEventListener('click', () => apply(i)));
+  apply(0);
+
+  try {
+    initScene();
+  } catch (e) {
+    console.warn('WebGL no disponible; se usan los botones de estilo.', e);
+  }
+
+  function initScene() {
+    const canvas = stage.querySelector('canvas') as HTMLCanvasElement;
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+    const scene = new THREE.Scene();
+    scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
+    camera.position.z = 11.5;
+
+    const tilt = new THREE.Group();
+    const spin = new THREE.Group();
+    tilt.add(spin);
+    scene.add(tilt);
+
+    const mats = themes.map(
+      (t: any) =>
+        new THREE.MeshStandardMaterial({ color: t.color, metalness: 0.75, roughness: 0.28, emissive: t.color, emissiveIntensity: 0 })
+    );
+    const geo = new THREE.SphereGeometry(1, 32, 16);
+    const N = 30;
+    const per = N / themes.length;
+    const petals: any[] = [];
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * Math.PI * 2;
+      const pivot = new THREE.Group();
+      pivot.position.set(Math.cos(a) * 2.2, Math.sin(a) * 2.2, 0);
+      pivot.rotation.z = a;
+      const t = Math.floor(i / per);
+      const m = new THREE.Mesh(geo, mats[t]);
+      m.rotation.x = 0.95; // inclinación que crea el efecto de espiral
+      m.userData = { theme: t, k: 1 };
+      m.scale.set(0.62, 0.07, 0.95);
+      pivot.add(m);
+      spin.add(pivot);
+      petals.push(m);
+    }
+
+    const ray = new THREE.Raycaster();
+    const p = new THREE.Vector2();
+    let hover = -1, tx = 0, ty = 0, vel = 0;
+
+    function pick(e: PointerEvent | MouseEvent) {
+      const r = canvas.getBoundingClientRect();
+      p.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      tx = p.x; ty = p.y;
+      ray.setFromCamera(p, camera);
+      const hit = ray.intersectObjects(petals)[0];
+      return hit ? hit.object.userData.theme : -1;
+    }
+    canvas.addEventListener('pointermove', (e) => {
+      hover = pick(e);
+      canvas.style.cursor = hover >= 0 ? 'pointer' : 'default';
+    });
+    canvas.addEventListener('pointerleave', () => { hover = -1; tx = ty = 0; });
+    canvas.addEventListener('click', (e) => {
+      const t = pick(e);
+      if (t >= 0) apply(t);
+    });
+    stage.addEventListener('themechange', () => { vel = 0.1; });
+
+    const resize = () => {
+      renderer.setSize(stage.clientWidth, stage.clientHeight, false);
+      camera.aspect = stage.clientWidth / stage.clientHeight;
+      camera.updateProjectionMatrix();
+    };
+    new ResizeObserver(resize).observe(stage);
+    resize();
+
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    renderer.setAnimationLoop(() => {
+      vel *= 0.95;
+      spin.rotation.z += (calm ? 0 : 0.004) + vel;
+      tilt.rotation.x += (0.55 - ty * 0.25 - tilt.rotation.x) * 0.06;
+      tilt.rotation.y += (tx * 0.35 - tilt.rotation.y) * 0.06;
+      mats.forEach((m: any, i: number) => {
+        const goal = i === current ? 0.55 : i === hover ? 0.3 : 0;
+        m.emissiveIntensity += (goal - m.emissiveIntensity) * 0.1;
+      });
+      petals.forEach((m) => {
+        const t = m.userData.theme;
+        const goal = t === current ? 1.12 : t === hover ? 1.07 : 1;
+        m.userData.k += (goal - m.userData.k) * 0.12;
+        m.scale.set(0.62 * m.userData.k, 0.07, 0.95 * m.userData.k);
+      });
+      renderer.render(scene, camera);
+    });
+  }
+</script>
+
+<style>
+  .hero {
+    max-width: 1180px;
+    margin: 0 auto;
+    min-height: calc(100svh - 76px);
+    padding: 8px clamp(20px, 5vw, 48px) 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    color: var(--ink);
+    font-family: var(--fb);
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #16a34a;
+    box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.18);
+  }
+
+  .stage {
+    position: relative;
+    width: min(92vw, 56svh, 620px);
+    aspect-ratio: 1;
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: pan-y;
+  }
+  .hole {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    pointer-events: none;
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--fd);
+    font-weight: var(--fw);
+    font-size: clamp(1.5rem, 4.4vw, 3rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+  .role {
+    margin: 10px 0 0;
+    font-size: clamp(0.78rem, 1.5vw, 0.95rem);
+    color: var(--muted);
+  }
+
+  .styles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .styles button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    background: transparent;
+    color: var(--ink);
+    font: 500 0.88rem var(--fb);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .styles i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--c);
+  }
+  .styles button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--bg-solid);
+  }
+
+  .foot {
+    width: 100%;
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 32px;
+  }
+  .lead {
+    margin: 0;
+    max-width: 48ch;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+  }
+  .btn {
+    padding: 13px 24px;
+    border: var(--bd);
+    border-radius: var(--r);
+    box-shadow: var(--sh);
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.15s;
+  }
+  .btn:hover { transform: translate(-1px, -1px); }
+  .link {
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
+  }
+  .link:hover { text-decoration-color: var(--accent); }
+  .btn:focus-visible, .link:focus-visible, .styles button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 700px) {
+    .foot { justify-content: center; text-align: center; }
+    .actions { justify-content: center; }
+  }
+</style>
