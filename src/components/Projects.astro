@@ -1,0 +1,637 @@
+---
+import { site } from '../data/site.js';
+
+const { projects, projectsMeta } = site;
+---
+
+<section class="projects-section" id="proyectos" aria-labelledby="projects-title">
+  <div class="projects-head">
+    <span class="projects-kicker">{projectsMeta.eyebrow}</span>
+    <h2 id="projects-title">{projectsMeta.title}</h2>
+    <p class="projects-sub">{projectsMeta.subtitle}</p>
+  </div>
+
+  <div class="projects-grid">
+    {projects.map((project, index) => (
+      <article
+        class="project-card"
+        role="button"
+        tabindex="0"
+        data-project-trigger={index}
+        aria-label={`Ver detalles del proyecto ${project.title}`}
+      >
+        <div class="project-media">
+          <video
+            src={project.video}
+            poster={project.poster}
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            data-preview-video
+          ></video>
+
+          <span class="project-badge">{project.year}</span>
+          <span class="project-expand-pill">Ver proyecto ↗</span>
+        </div>
+
+        <div class="project-body">
+          <span class="project-cat">{project.category}</span>
+          <h3>{project.title}</h3>
+          <p>{project.shortDescription}</p>
+
+          <ul class="project-tags" aria-label="Tecnologías usadas">
+            {project.tags.map((tag) => (
+              <li>{tag}</li>
+            ))}
+          </ul>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <!-- Modal / Ventana expandida del proyecto -->
+  <dialog class="project-modal" id="project-modal" aria-labelledby="modal-project-title">
+    <div class="modal-shell">
+      <header class="modal-top">
+        <div>
+          <span class="modal-cat" id="modal-project-cat"></span>
+          <h3 id="modal-project-title"></h3>
+        </div>
+        <button
+          type="button"
+          class="modal-close"
+          data-modal-close
+          aria-label="Cerrar detalles del proyecto"
+        >
+          ✕
+        </button>
+      </header>
+
+      <div class="modal-scroll">
+        <div class="modal-stage" id="modal-stage"></div>
+
+        <div class="modal-thumbs" id="modal-thumbs" aria-label="Galería del proyecto"></div>
+
+        <div class="modal-info">
+          <p class="modal-desc" id="modal-project-desc"></p>
+
+          <ul class="modal-highlights" id="modal-project-highlights"></ul>
+
+          <div class="modal-bottom">
+            <ul class="project-tags" id="modal-project-tags"></ul>
+
+            <a
+              id="modal-project-link"
+              class="modal-github-btn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              <span>Ver en GitHub</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<script define:vars={{ projects }}>
+  const modal = document.getElementById('project-modal');
+  const stageEl = document.getElementById('modal-stage');
+  const thumbsEl = document.getElementById('modal-thumbs');
+  const catEl = document.getElementById('modal-project-cat');
+  const titleEl = document.getElementById('modal-project-title');
+  const descEl = document.getElementById('modal-project-desc');
+  const highlightsEl = document.getElementById('modal-project-highlights');
+  const tagsEl = document.getElementById('modal-project-tags');
+  const linkEl = document.getElementById('modal-project-link');
+
+  document.querySelectorAll('.project-card').forEach((card) => {
+    const video = card.querySelector('[data-preview-video]');
+    if (video) {
+      video.play().catch(() => {});
+      card.addEventListener('mouseenter', () => video.play().catch(() => {}));
+    }
+
+    const idx = Number(card.getAttribute('data-project-trigger'));
+    card.addEventListener('click', () => openProjectModal(idx));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openProjectModal(idx);
+      }
+    });
+  });
+
+  function renderStageMedia(item) {
+    if (!stageEl) return;
+    stageEl.innerHTML = '';
+
+    if (item.type === 'video') {
+      const vid = document.createElement('video');
+      vid.src = item.src;
+      if (item.poster) vid.poster = item.poster;
+      vid.controls = true;
+      vid.autoplay = true;
+      vid.muted = true;
+      vid.loop = true;
+      vid.playsInline = true;
+      stageEl.appendChild(vid);
+    } else {
+      const img = document.createElement('img');
+      img.src = item.src;
+      img.alt = item.alt || 'Captura del proyecto';
+      stageEl.appendChild(img);
+    }
+  }
+
+  function openProjectModal(index) {
+    const project = projects[index];
+    if (!project || !modal) return;
+
+    if (catEl) catEl.textContent = `${project.year} · ${project.category}`;
+    if (titleEl) titleEl.textContent = project.title;
+    if (descEl) descEl.textContent = project.description;
+
+    if (highlightsEl) {
+      highlightsEl.innerHTML = (project.highlights || [])
+        .map((point) => `<li>${point}</li>`)
+        .join('');
+    }
+
+    if (tagsEl) {
+      tagsEl.innerHTML = (project.tags || [])
+        .map((tag) => `<li>${tag}</li>`)
+        .join('');
+    }
+
+    if (linkEl) {
+      linkEl.href = project.link || '#';
+    }
+
+    const mediaItems = [];
+    if (project.video) {
+      mediaItems.push({
+        type: 'video',
+        src: project.video,
+        poster: project.poster,
+        label: 'Video demo'
+      });
+    }
+    (project.gallery || []).forEach((imgSrc, i) => {
+      mediaItems.push({
+        type: 'image',
+        src: imgSrc,
+        alt: `${project.title} — captura ${i + 1}`,
+        label: `Imagen ${i + 1}`
+      });
+    });
+
+    if (mediaItems.length) {
+      renderStageMedia(mediaItems[0]);
+    }
+
+    if (thumbsEl) {
+      thumbsEl.innerHTML = '';
+      mediaItems.forEach((media, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `modal-thumb ${i === 0 ? 'is-selected' : ''}`;
+        btn.textContent = media.label;
+        btn.addEventListener('click', () => {
+          thumbsEl.querySelectorAll('.modal-thumb').forEach((b) => b.classList.remove('is-selected'));
+          btn.classList.add('is-selected');
+          renderStageMedia(media);
+        });
+        thumbsEl.appendChild(btn);
+      });
+    }
+
+    modal.showModal();
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeProjectModal() {
+    if (!modal || !modal.open) return;
+    if (stageEl) stageEl.innerHTML = '';
+    modal.close();
+    document.body.style.overflow = '';
+  }
+
+  modal?.querySelector('[data-modal-close]')?.addEventListener('click', closeProjectModal);
+
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeProjectModal();
+  });
+
+  modal?.addEventListener('close', () => {
+    if (stageEl) stageEl.innerHTML = '';
+    document.body.style.overflow = '';
+  });
+</script>
+
+<style>
+  .projects-section {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: clamp(68px, 10vw, 128px) clamp(20px, 5vw, 48px);
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    font-family: var(--fb);
+  }
+
+  .projects-head {
+    margin-bottom: clamp(32px, 5vw, 56px);
+  }
+
+  .projects-kicker {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .projects-head h2 {
+    margin: 0;
+    font-family: var(--fd);
+    font-weight: var(--fw);
+    font-size: clamp(2.1rem, 4.6vw, 3.3rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .projects-sub {
+    margin: 12px 0 0;
+    font-size: clamp(1rem, 1.5vw, 1.12rem);
+    color: var(--muted);
+    max-width: 64ch;
+  }
+
+  /* Cuadrícula de 4 rectángulos (2x2 en escritorio, 1 columna en móvil) */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(22px, 3vw, 32px);
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: clamp(12px, 1.8vw, 20px);
+    border: 1px solid var(--line);
+    background: var(--bg-solid);
+    box-shadow: var(--sh);
+    cursor: pointer;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+  }
+
+  .project-card:hover,
+  .project-card:focus-visible {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    outline: none;
+  }
+
+  :global(:root[data-theme='minimal']) .project-card:hover {
+    box-shadow: 0 18px 38px rgba(20, 24, 31, 0.1);
+  }
+
+  :global(:root[data-theme='neo']) .project-card {
+    border: var(--bd);
+    border-radius: var(--r);
+  }
+
+  :global(:root[data-theme='neo']) .project-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 8px 8px 0 #111;
+  }
+
+  :global(:root[data-theme='terminal']) .project-card {
+    border-radius: 0;
+  }
+
+  :global(:root[data-theme='y2k']) .project-card {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(14px);
+    border: var(--bd);
+  }
+
+  .project-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #0f131a;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .project-media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s ease;
+  }
+
+  .project-card:hover .project-media video {
+    transform: scale(1.03);
+  }
+
+  .project-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 10px;
+    border-radius: var(--r);
+    font-family: var(--fd);
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: var(--bg-solid);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+
+  .project-expand-pill {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    padding: 6px 12px;
+    border-radius: var(--r);
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    opacity: 0.92;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .project-card:hover .project-expand-pill {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+
+  .project-body {
+    padding: clamp(18px, 2.5vw, 26px);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .project-cat {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+
+  .project-body h3 {
+    margin: 0;
+    font-family: var(--fd);
+    font-weight: var(--fw);
+    font-size: clamp(1.22rem, 1.8vw, 1.45rem);
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .project-body p {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .project-tags {
+    list-style: none;
+    margin: auto 0 0;
+    padding: 10px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .project-tags li {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: var(--r);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    background: transparent;
+  }
+
+  /* Modal de detalle */
+  .project-modal {
+    width: min(860px, calc(100% - 28px));
+    max-height: 90vh;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: clamp(14px, 2vw, 22px);
+    background: var(--bg-solid);
+    color: var(--ink);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+  }
+
+  .project-modal::backdrop {
+    background: rgba(10, 14, 20, 0.68);
+    backdrop-filter: blur(6px);
+  }
+
+  :global(:root[data-theme='neo']) .project-modal {
+    border: var(--bd);
+    border-radius: var(--r);
+    box-shadow: 10px 10px 0 #111;
+  }
+
+  :global(:root[data-theme='terminal']) .project-modal {
+    border-radius: 0;
+    border: 1px solid var(--accent);
+  }
+
+  .modal-shell {
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+  }
+
+  .modal-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .modal-cat {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .modal-top h3 {
+    margin: 0;
+    font-family: var(--fd);
+    font-weight: var(--fw);
+    font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+    color: var(--ink);
+  }
+
+  .modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--r);
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font-size: 1rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .modal-close:hover {
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+  }
+
+  .modal-scroll {
+    padding: 22px 24px 28px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .modal-stage {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: clamp(10px, 1.4vw, 16px);
+    overflow: hidden;
+    background: #0b0e14;
+    border: 1px solid var(--line);
+  }
+
+  :global(.modal-stage video),
+  :global(.modal-stage img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .modal-thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  :global(.modal-thumb) {
+    padding: 6px 14px;
+    border-radius: var(--r);
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--fb);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  :global(.modal-thumb:hover),
+  :global(.modal-thumb.is-selected) {
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    border-color: var(--accent);
+  }
+
+  .modal-desc {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+
+  .modal-highlights {
+    margin: 14px 0 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+
+  .modal-bottom {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .modal-bottom .project-tags {
+    padding-top: 0;
+    margin: 0;
+  }
+
+  .modal-github-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 18px;
+    border-radius: var(--r);
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    text-decoration: none;
+    font-family: var(--fd);
+    font-weight: 700;
+    font-size: 0.9rem;
+    border: 1px solid var(--line);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .modal-github-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.94;
+  }
+
+  :global(:root[data-theme='neo']) .modal-github-btn {
+    border: var(--bd);
+    box-shadow: 4px 4px 0 #111;
+  }
+
+  :global(:root[data-theme='terminal']) .modal-github-btn {
+    border: 1px solid var(--accent);
+  }
+
+  @media (max-width: 780px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

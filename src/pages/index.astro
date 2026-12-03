@@ -1,6 +1,7 @@
 ---
 import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
+import Projects from '../components/Projects.astro';
 import { site } from '../data/site.js';
 ---
 
@@ -23,14 +24,15 @@ import { site } from '../data/site.js';
     <header class="top">
       <a href="#inicio" class="brand">Portafolio</a>
       <nav>
-        <a href="#proyectos">Proyectos</a>
         <a href="#sobre-mi">Sobre mí</a>
+        <a href="#proyectos">Proyectos</a>
         <a href="#contacto">Contacto</a>
       </nav>
     </header>
     <main>
       <Hero />
       <About />
+      <Projects />
     </main>
   </body>
 </html>

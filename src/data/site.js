@@ -74,6 +74,107 @@ export const site = {
       link: 'https://github.com/JorgeAguirre203/dns-scripts'
     }
   ],
+  projectsMeta: {
+    eyebrow: '02 — PROYECTOS',
+    title: 'Proyectos destacados',
+    subtitle: 'Haz clic en cualquiera de los proyectos para ver su demostración completa, galería e información técnica.'
+  },
+
+  // Guarda tus videos cortos en public/videos/ y capturas en public/images/
+  projects: [
+    {
+      id: 'sat-cfdi',
+      year: '2026',
+      category: 'Backend & Automatización',
+      title: 'Sistema de Descarga Masiva SAT',
+      shortDescription:
+        'Automatización en C# y .NET para solicitudes masivas de CFDI y administración multi-RFC en segundo plano.',
+      description:
+        'Sistema autónomo desarrollado en C# y .NET con panel web administrativo para gestionar certificados FIEL (.cer/.key), enviar solicitudes de descarga masiva al web service del SAT, verificar paquetes disponibles y almacenar comprobantes fiscales en SQL Server.',
+      highlights: [
+        'Procesamiento autónomo en segundo plano mediante Worker Services en .NET.',
+        'Gestión segura de certificados X.509 y múltiples RFC simultáneos.',
+        'Panel visual para monitoreo de solicitudes, descargas y logs en tiempo real.'
+      ],
+      video: '/videos/Inicio.mp4',
+      poster: '/images/Inicio.jpg',
+      gallery: [
+        '/images/Inicio.jpg',
+        '/images/tuto.jpg'
+      ],
+      tags: ['C#', '.NET', 'SQL Server', 'HTML', 'CSS', 'JavaScript'],
+      link: 'https://github.com/JorgeAguirre203/PRACTICAS'
+    },
+    {
+      id: 'monitoreo-vial',
+      year: '2026',
+      category: 'Visión Artificial & Web',
+      title: 'Sistema de Monitoreo Vial',
+      shortDescription:
+        'Detección y conteo vehicular en tiempo real mediante modelos YOLO, FastAPI y tablero analítico en React.',
+      description:
+        'Prototipo de monitoreo inteligente de tráfico que procesa flujos de video mediante visión artificial (YOLOv9) para detectar, clasificar y contabilizar vehículos, exponiendo métricas históricas y en vivo a través de una API REST y un dashboard web.',
+      highlights: [
+        'Inferencia de detección de objetos con modelos YOLO optimizados para tráfico.',
+        'Backend asíncrono en Python con FastAPI y persistencia en MySQL 8.',
+        'Visualización de aforo vehicular y estadísticas por franja horaria en React.'
+      ],
+      video: '/videos/demo-vial.mp4',
+      poster: '/images/Banqueta.jpg',
+      gallery: [
+        '/images/Banqueta.jpg',
+        '/images/Banqueta.jpg'
+      ],
+      tags: ['Python', 'FastAPI', 'React', 'MySQL', 'YOLO'],
+      link: 'https://github.com/EdrikCamacho/TesisProject'
+    },
+    {
+      id: 'dns-scripts',
+      year: '2026',
+      category: 'Infraestructura & SysAdmin',
+      title: 'DNS Scripts & Automatización',
+      shortDescription:
+        'Colección de scripts en PowerShell y Bash para despliegue y administración automatizada de servidores DNS.',
+      description:
+        'Conjunto de herramientas y scripts diseñados para automatizar el aprovisionamiento, configuración de zonas directas e inversas, validación de registros y mantenimiento de servicios DNS en entornos Windows Server y Linux.',
+      highlights: [
+        'Automatización repetible de zonas DNS y registros A, CNAME y PTR.',
+        'Validación de sintaxis, resolución y estado del servicio desde consola.',
+        'Compatible con flujos de administración híbridos en Linux y Windows Server.'
+      ],
+      video: '/videos/demo-dns.mp4',
+      poster: '/images/Banqueta.jpg',
+      gallery: [
+        '/images/Banqueta.jpg',
+        '/images/Banqueta.jpg'
+      ],
+      tags: ['PowerShell', 'Linux', 'DNS', 'Bash'],
+      link: 'https://github.com/JorgeAguirre203/dns-scripts'
+    },
+    {
+      id: 'herman-learnee',
+      year: '2026',
+      category: 'Plataforma Web',
+      title: 'Herman-Learnee',
+      shortDescription:
+        'Aplicación web interactiva en Angular para crear, organizar y explorar cursos de programación.',
+      description:
+        'Plataforma educativa orientada a desarrolladores donde los usuarios pueden estructurar rutas de aprendizaje, publicar módulos de programación y navegar por lecciones con una interfaz modular y responsiva.',
+      highlights: [
+        'Arquitectura modular en Angular con componentes reutilizables y rutas dinámicas.',
+        'Flujo de creación, edición y filtrado de cursos por tecnología.',
+        'Interfaz limpia enfocada en legibilidad de contenido técnico.'
+      ],
+      video: '/videos/demo-learnee.mp4',
+      poster: '/images/Banqueta.jpg',
+      gallery: [
+        '/images/Banqueta.jpg',
+        '/images/Banqueta.jpg'
+      ],
+      tags: ['Angular', 'TypeScript', 'HTML', 'CSS'],
+      link: 'https://github.com/JorgeAguirre203'
+    }
+  ],
 
   stack: [
     {
