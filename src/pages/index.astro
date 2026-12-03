@@ -20,7 +20,7 @@ import { site } from '../data/site.js';
   </head>
   <body>
     <header class="top">
-      <a href="#inicio" class="brand">{site.name}</a>
+      <a href="#inicio" class="brand">Portafolio</a>
       <nav>
         <a href="#proyectos">Proyectos</a>
         <a href="#sobre-mi">Sobre mí</a>
@@ -48,11 +48,72 @@ import { site } from '../data/site.js';
     --r: 6px; --bd: 3px solid #111; --sh: 5px 5px 0 #111; --btn-bg: #fff; --btn-ink: #111;
   }
   :root[data-theme='y2k'] {
-    --bg: linear-gradient(135deg, #d9e6ff, #f5d9ff 50%, #d3fff3); --bg-solid: #f1e4ff;
-    --ink: #2a1b5e; --muted: #5a4a8c; --accent: #ff4fd8; --line: rgba(120,80,255,.35);
-    --fd: 'Orbitron', system-ui, sans-serif; --fb: 'Orbitron', system-ui, sans-serif; --fw: 700;
-    --r: 999px; --bd: 2px solid #fff; --sh: 0 6px 20px rgba(120,80,255,.4);
-    --btn-bg: linear-gradient(180deg, #ffffff, #c9b8ff); --btn-ink: #2a1b5e;
+    --bg: #d9d9f5;
+    --bg-solid: #e9e7ff;
+    --ink: #24134f;
+    --muted: #685a91;
+    --accent: #ff39c8;
+    --line: rgba(102, 70, 190, .28);
+    --fd: 'Orbitron', system-ui, sans-serif;
+    --fb: 'Space Grotesk', system-ui, sans-serif;
+    --fw: 700;
+    --r: 22px;
+    --bd: 1px solid rgba(255,255,255,.9);
+    --sh: 0 12px 30px rgba(88, 57, 170, .22), inset 0 1px 0 #fff;
+    --btn-bg: linear-gradient(180deg, #fff 0%, #e6d8ff 42%, #b9a4ef 100%);
+    --btn-ink: #32175e;
+  }
+
+  /* Y2K: una identidad visual completa, aislada del resto de temas */
+  :root[data-theme='y2k'] body {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 12% 8%, rgba(255,255,255,.95) 0 2px, transparent 3px),
+      radial-gradient(ellipse at 82% 18%, rgba(255,255,255,.9) 0 2px, transparent 3px),
+      radial-gradient(ellipse at 74% 72%, rgba(255,255,255,.8) 0 1.5px, transparent 3px),
+      radial-gradient(ellipse at 18% 84%, rgba(255,255,255,.85) 0 2px, transparent 3px),
+      linear-gradient(135deg, #c8d9ff 0%, #f6d9f4 42%, #c9f7f1 100%);
+    background-size: 170px 170px, 230px 230px, 190px 190px, 260px 260px, auto;
+    background-attachment: fixed;
+  }
+  :root[data-theme='y2k'] body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    opacity: .16;
+    background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(92,67,150,.08) 4px);
+    mix-blend-mode: multiply;
+  }
+  :root[data-theme='y2k'] .top {
+    position: relative;
+    z-index: 21;
+    width: min(1120px, calc(100% - 40px));
+    height: 66px;
+    margin: 18px auto 0;
+    padding: 0 24px;
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 999px;
+    background: linear-gradient(110deg, rgba(255,255,255,.78), rgba(220,207,255,.55) 48%, rgba(194,245,255,.65));
+    box-shadow: 0 10px 30px rgba(92,65,170,.16), inset 0 2px 2px #fff, inset 0 -2px 8px rgba(143,111,220,.15);
+    backdrop-filter: blur(18px);
+  }
+  :root[data-theme='y2k'] .brand {
+    color: #38206d;
+    text-shadow: 0 1px #fff, 0 0 14px rgba(255,57,200,.28);
+  }
+  :root[data-theme='y2k'] .top nav a {
+    padding: 9px 14px;
+    border-radius: 999px;
+    color: #66518f;
+    font-size: .82rem;
+    transition: .2s ease;
+  }
+  :root[data-theme='y2k'] .top nav a:hover {
+    color: #fff;
+    background: linear-gradient(135deg, #b18cff, #f47bd9);
+    box-shadow: 0 4px 14px rgba(217,90,220,.35);
   }
   :root[data-theme='terminal'] {
     --bg: #0a0f0b; --bg-solid: #0a0f0b; --ink: #c9f7d3; --muted: #6fae82;
