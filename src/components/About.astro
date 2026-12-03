@@ -2,6 +2,15 @@
 import { site } from '../data/site.js';
 
 const { bio } = site;
+const images = bio.images?.length
+  ? bio.images
+  : [
+      {
+        src: bio.image || '/images/Banqueta.jpg',
+        alt: bio.imageAlt || bio.title,
+        caption: bio.imageCaption || ''
+      }
+    ];
 ---
 
 <section class="bio-section" id="sobre-mi" aria-labelledby="bio-title">
@@ -12,18 +21,61 @@ const { bio } = site;
   </div>
 
   <div class="bio-layout">
-    <figure class="bio-photo-card">
-      <div class="bio-photo-wrap">
-        <img
-          src={bio.image}
-          alt={bio.imageAlt}
-          loading="lazy"
-          decoding="async"
-        />
+    <figure class="bio-photo-card" data-bio-deck>
+      <div class="bio-deck-stage">
+        {images.map((item, idx) => (
+          <div
+            class={`bio-card ${idx === 0 ? 'is-active' : ''}`}
+            data-card-index={idx}
+            data-caption={item.caption}
+          >
+            <img
+              src={item.src}
+              alt={item.alt}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+          </div>
+        ))}
       </div>
-      <figcaption class="bio-caption">
-        <span class="bio-dot" aria-hidden="true"></span>
-        <span>{bio.imageCaption}</span>
+
+      <figcaption class="bio-footer">
+        <div class="bio-caption">
+          <span class="bio-dot" aria-hidden="true"></span>
+          <span data-bio-caption>{images[0]?.caption}</span>
+        </div>
+
+        {images.length > 1 && (
+          <div class="bio-controls" role="group" aria-label="Navegar fotografías">
+            <button
+              type="button"
+              class="bio-btn"
+              data-bio-prev
+              aria-label="Imagen anterior"
+              title="Anterior"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+
+            <span class="bio-counter" data-bio-counter>
+              1 / {images.length}
+            </span>
+
+            <button
+              type="button"
+              class="bio-btn"
+              data-bio-next
+              aria-label="Siguiente imagen"
+              title="Siguiente"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        )}
       </figcaption>
     </figure>
 
@@ -45,6 +97,54 @@ const { bio } = site;
     </div>
   </div>
 </section>
+
+<script>
+  document.querySelectorAll('[data-bio-deck]').forEach((deck) => {
+    const cards = Array.from(deck.querySelectorAll('[data-card-index]'));
+    if (!cards.length) return;
+
+    const prevBtn = deck.querySelector('[data-bio-prev]');
+    const nextBtn = deck.querySelector('[data-bio-next]');
+    const captionEl = deck.querySelector('[data-bio-caption]');
+    const counterEl = deck.querySelector('[data-bio-counter]');
+
+    let current = 0;
+    const total = cards.length;
+
+    const renderDeck = () => {
+      cards.forEach((card, i) => {
+        const rel = (i - current + total) % total;
+        card.classList.toggle('is-active', rel === 0);
+        card.dataset.stackPos = String(Math.min(rel, 4));
+        card.style.zIndex = String(total - rel);
+      });
+
+      const activeCard = cards[current];
+      if (captionEl && activeCard) {
+        captionEl.textContent = activeCard.dataset.caption || '';
+      }
+      if (counterEl) {
+        counterEl.textContent = `${current + 1} / ${total}`;
+      }
+    };
+
+    const goTo = (index) => {
+      current = (index + total) % total;
+      renderDeck();
+    };
+
+    prevBtn?.addEventListener('click', () => goTo(current - 1));
+    nextBtn?.addEventListener('click', () => goTo(current + 1));
+
+    cards.forEach((card, i) => {
+      card.addEventListener('click', () => {
+        if (i !== current) goTo(i);
+      });
+    });
+
+    renderDeck();
+  });
+</script>
 
 <style>
   .bio-section {
@@ -88,8 +188,8 @@ const { bio } = site;
 
   .bio-layout {
     display: grid;
-    grid-template-columns: minmax(250px, 0.82fr) minmax(0, 1.18fr);
-    gap: clamp(28px, 5vw, 64px);
+    grid-template-columns: minmax(260px, 0.84fr) minmax(0, 1.16fr);
+    gap: clamp(32px, 5vw, 68px);
     align-items: start;
   }
 
@@ -97,38 +197,113 @@ const { bio } = site;
     margin: 0;
   }
 
-  .bio-photo-wrap {
+  /* Escenario de mazo / abanico tipo cartas */
+  .bio-deck-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    perspective: 1100px;
+    padding: 8px;
+    box-sizing: border-box;
+  }
+
+  .bio-card {
+    position: absolute;
+    inset: 8px;
     overflow: hidden;
     border-radius: clamp(12px, 2vw, 22px);
     border: var(--bd);
     box-shadow: var(--sh);
     background: var(--bg-solid);
-    aspect-ratio: 3 / 4;
+    transform-origin: 50% 92%;
+    transition:
+      transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.32s ease,
+      box-shadow 0.35s ease;
+    cursor: pointer;
+    user-select: none;
   }
 
-  :global(:root[data-theme='minimal']) .bio-photo-wrap,
-  :global(:root[data-theme='editorial']) .bio-photo-wrap {
+  :global(:root[data-theme='minimal']) .bio-card,
+  :global(:root[data-theme='editorial']) .bio-card {
     border: 1px solid var(--line);
   }
 
-  :global(:root[data-theme='terminal']) .bio-photo-wrap {
+  :global(:root[data-theme='minimal']) .bio-card.is-active {
+    box-shadow: 0 14px 32px rgba(20, 24, 31, 0.12);
+  }
+
+  :global(:root[data-theme='terminal']) .bio-card {
     border-radius: 0;
   }
 
-  .bio-photo-wrap img {
+  .bio-card img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.45s ease;
+    pointer-events: none;
   }
 
-  .bio-photo-wrap:hover img {
-    transform: scale(1.02);
+  /* En reposo: mazo apilado con un leve asomo */
+  .bio-card[data-stack-pos='0'] {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+    cursor: default;
+  }
+
+  .bio-card[data-stack-pos='1'] {
+    transform: translate3d(6px, -4px, 0) rotate(2.5deg) scale(0.975);
+    opacity: 0.92;
+  }
+
+  .bio-card[data-stack-pos='2'] {
+    transform: translate3d(-6px, -7px, 0) rotate(-2.5deg) scale(0.95);
+    opacity: 0.82;
+  }
+
+  .bio-card[data-stack-pos='3'] {
+    transform: translate3d(4px, -10px, 0) rotate(4deg) scale(0.925);
+    opacity: 0.7;
+  }
+
+  .bio-card[data-stack-pos='4'] {
+    transform: translate3d(0, -12px, 0) rotate(0deg) scale(0.9);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Al pasar el cursor (hover): abanico de cartas */
+  .bio-deck-stage:hover .bio-card[data-stack-pos='0'] {
+    transform: translate3d(14px, -6px, 0) rotate(6deg) scale(1.01);
+  }
+
+  .bio-deck-stage:hover .bio-card[data-stack-pos='1'] {
+    transform: translate3d(-16px, -10px, 0) rotate(-7deg) scale(0.985);
+    opacity: 1;
+  }
+
+  .bio-deck-stage:hover .bio-card[data-stack-pos='2'] {
+    transform: translate3d(-34px, -14px, 0) rotate(-14deg) scale(0.965);
+    opacity: 1;
+  }
+
+  .bio-deck-stage:hover .bio-card[data-stack-pos='3'] {
+    transform: translate3d(-48px, -16px, 0) rotate(-20deg) scale(0.945);
+    opacity: 0.95;
+  }
+
+  /* Pie de foto y botones para cambiar imagen por imagen */
+  .bio-footer {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
   }
 
   .bio-caption {
-    margin-top: 12px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -142,6 +317,62 @@ const { bio } = site;
     border-radius: 50%;
     background: var(--accent);
     flex-shrink: 0;
+  }
+
+  .bio-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bio-counter {
+    font-family: var(--fd);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    min-width: 38px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bio-btn {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--r);
+    border: 1px solid var(--line);
+    background: var(--bg-solid);
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .bio-btn:hover {
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .bio-btn:active {
+    transform: translateY(0);
+  }
+
+  :global(:root[data-theme='neo']) .bio-btn {
+    border: var(--bd);
+    box-shadow: 3px 3px 0 #111;
+  }
+
+  :global(:root[data-theme='terminal']) .bio-btn {
+    border: 1px solid var(--accent);
+    color: var(--accent);
+  }
+
+  :global(:root[data-theme='terminal']) .bio-btn:hover {
+    background: var(--accent);
+    color: #0a0f0b;
   }
 
   .bio-content {
@@ -214,13 +445,26 @@ const { bio } = site;
     }
 
     .bio-photo-card {
-      max-width: 420px;
+      max-width: 400px;
+      margin: 0 auto;
+      width: 100%;
     }
   }
 
   @media (max-width: 480px) {
     .bio-meta-grid {
       grid-template-columns: 1fr;
+    }
+
+    .bio-deck-stage:hover .bio-card[data-stack-pos='2'],
+    .bio-deck-stage:hover .bio-card[data-stack-pos='3'] {
+      transform: translate3d(-18px, -10px, 0) rotate(-8deg) scale(0.96);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bio-card {
+      transition: none;
     }
   }
 </style>

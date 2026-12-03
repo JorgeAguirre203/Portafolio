@@ -11,12 +11,27 @@ export const site = {
   bio: {
     eyebrow: '01 — BIOGRAFÍA',
     title: 'Sobre mí',
-    subtitle: 'Imagen de mi ciudad.',
-    image: '/images/Banqueta.jpg',
-    imageAlt: 'Banqueta con árboles y flores rojas en un día lluvioso en Los Mochis, Sinaloa',
-    imageCaption: 'Los Mochis, Sinaloa · México',
+    subtitle: 'Fotos que tome de mi ciudad.',
+    // Agrega aquí todas las fotos que quieras mostrar (guárdalas en public/images/)
+    images: [
+      {
+        src: '/images/Banqueta.jpg',
+        alt: 'Banqueta con árboles y flores rojas en un día lluvioso en Los Mochis, Sinaloa',
+        caption: 'Los Mochis, Sinaloa · México'
+      },
+      {
+        src: '/images/Arboles.jpg',
+        alt: 'Desarrollo de software y proyectos personales',
+        caption: 'Los Mochis, Sinaloa · México'
+      },
+      {
+        src: '/images/Banqueta.jpg',
+        alt: 'Entorno de trabajo e infraestructura',
+       caption: 'Los Mochis, Sinaloa · México'
+      }
+    ],
     paragraphs: [
-      'Soy Jorge Aguirre, ingeniero de software egresado de la Universidad Autónoma de Sinaloa. Me enfoco en construir aplicaciones web, servicios backend , nube entre otros.',
+      'Soy Jorge Aguirre, ingeniero de software egresado de la Universidad Autónoma de Sinaloa. Me enfoco en construir aplicaciones web, servicios backend y herramientas de automatización funcionales, ordenadas y mantenibles.',
       'Tengo experiencia desarrollando soluciones a la medida para negocios y proyectos técnicos: desde sistemas autónomos en C# y .NET para descarga masiva de CFDI ante el SAT, hasta aplicaciones web con React, Angular, Astro, Python y FastAPI respaldadas por bases de datos relacionales e infraestructura en la nube.',
       'Me gusta resolver problemas técnicos de forma metódica, limpiar código heredado o desordenado y seguir creciendo en entornos de producción reales.'
     ],
