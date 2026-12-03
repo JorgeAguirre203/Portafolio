@@ -61,15 +61,15 @@ export const site = {
     // start y end son los segundos del fragmento que se reproduce.
     songs: [
       { title: 'Eye of The Tiger', artist: 'Survivor', cover: '/images/eye-tiger.jpg', src: '/audio/tiger.mp3', start: 45, end: 75 },
-      { title: '[Nombre de la canción]', artist: '[Artista]', src: '', start: 0, end: 30 },
-      { title: '[Nombre de la canción]', artist: '[Artista]', src: '', start: 0, end: 30 }
+      { title: '[Nombre de la canción]', artist: '[Artista]', cover: '/images/ruminee.jpg', src: '/audio/RUMINE.mp3', start: 45, end: 75 },
+      { title: '[Nombre de la canción]', artist: '[Artista]', cover: '/images/muralla.jpg', src: '/audio/murallaverde.mp3', start: 45, end: 75 }
     ],
     gallery: [
-      { src: '/images/Arboles.jpg', alt: 'Árboles en una calle de Los Mochis', tag: 'Fotografía', title: 'Mi ciudad', text: 'Salidas con la cámara del celular.' },
-      { src: '/images/Camion.jpg', alt: 'Camión urbano en Los Mochis', tag: 'Fotografía', title: 'Detalles urbanos', text: 'Escenas cotidianas de Los Mochis.' },
-      { src: '/images/Banqueta.jpg', alt: 'Banqueta mojada con flores rojas', tag: 'Fotografía', title: 'Días de lluvia', text: 'Mi clima favorito para salir a caminar.' },
+      { src: '', alt: 'Árboles en una calle de Los Mochis', tag: 'Fotografía', title: 'Mi ciudad', text: 'Salidas con la cámara del celular.' },
+      { src: '', alt: 'Camión urbano en Los Mochis', tag: 'Fotografía', title: 'Detalles urbanos', text: 'Escenas cotidianas de Los Mochis.' },
+      { src: '', alt: 'Banqueta mojada con flores rojas', tag: 'Fotografía', title: 'Días de lluvia', text: 'Mi clima favorito para salir a caminar.' },
       { src: '', alt: '', tag: 'Hobby', title: '[Tu hobby]', text: '[Una línea sobre por qué te gusta.]' },
-      { src: '', alt: '', tag: 'Yo', title: '[Una foto tuya]', text: '[En el trabajo, con tu equipo o en un evento.]' },
+      { src: '/images/Yo.jpg', alt: '', tag: 'Yo', title: '[Una foto tuya]', text: '[En el trabajo, con tu equipo o en un evento.]' },
       { src: '', alt: '', tag: 'Comunidad', title: '[Algo que te represente]', text: '[Un viaje, un club, un voluntariado...]' }
     ]
   },
@@ -150,11 +150,11 @@ export const site = {
         'Backend asíncrono en Python con FastAPI y persistencia en MySQL 8.',
         'Visualización de aforo vehicular y estadísticas por franja horaria en React.'
       ],
-      video: '/videos/demo-vial.mp4',
-      poster: '/images/Banqueta.jpg',
+      video: '',
+      poster: '',
       gallery: [
-        '/images/Banqueta.jpg',
-        '/images/Banqueta.jpg'
+        '',
+        ''
       ],
       tags: ['Python', 'FastAPI', 'React', 'MySQL', 'YOLO'],
       link: 'https://github.com/EdrikCamacho/TesisProject'
@@ -173,11 +173,11 @@ export const site = {
         'Validación de sintaxis, resolución y estado del servicio desde consola.',
         'Compatible con flujos de administración híbridos en Linux y Windows Server.'
       ],
-      video: '/videos/demo-dns.mp4',
-      poster: '/images/Banqueta.jpg',
+      video: '',
+      poster: '',
       gallery: [
-        '/images/Banqueta.jpg',
-        '/images/Banqueta.jpg'
+        '',
+        ''
       ],
       tags: ['PowerShell', 'Linux', 'DNS', 'Bash'],
       link: 'https://github.com/JorgeAguirre203/dns-scripts'
@@ -196,11 +196,11 @@ export const site = {
         'Flujo de creación, edición y filtrado de cursos por tecnología.',
         'Interfaz limpia enfocada en legibilidad de contenido técnico.'
       ],
-      video: '/videos/demo-learnee.mp4',
-      poster: '/images/Banqueta.jpg',
+      video: '',
+      poster: '',
       gallery: [
-        '/images/Banqueta.jpg',
-        '/images/Banqueta.jpg'
+        '',
+        ''
       ],
       tags: ['Angular', 'TypeScript', 'HTML', 'CSS'],
       link: 'https://github.com/JorgeAguirre203'
