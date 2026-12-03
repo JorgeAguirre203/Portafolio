@@ -25,7 +25,7 @@ export const site = {
         caption: 'Los Mochis, Sinaloa · México'
       },
       {
-        src: '/images/Banqueta.jpg',
+        src: '/images/Camion.jpg',
         alt: 'Entorno de trabajo e infraestructura',
        caption: 'Los Mochis, Sinaloa · México'
       }
