@@ -94,6 +94,15 @@ const images = bio.images?.length
           </div>
         ))}
       </dl>
+
+      {bio.cta && (
+        <a class="bio-cta" href={bio.cta.href}>
+          <span>{bio.cta.label}</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M6 13l6 6 6-6" />
+          </svg>
+        </a>
+      )}
     </div>
   </div>
 </section>
@@ -439,6 +448,37 @@ const images = bio.images?.length
     color: var(--ink);
   }
 
+  /* Botón hacia "Más sobre mí" */
+  .bio-cta {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-radius: var(--r);
+    border: var(--bd);
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    box-shadow: var(--sh);
+    font-family: var(--fb);
+    font-size: 0.98rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.18s ease, filter 0.2s ease;
+  }
+
+  .bio-cta svg { transition: transform 0.2s ease; }
+  .bio-cta:hover { filter: brightness(1.08); }
+  .bio-cta:hover svg { transform: translateY(3px); }
+  .bio-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  :global(:root[data-theme='neo']) .bio-cta:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 #111; }
+  :global(:root[data-theme='neo']) .bio-cta { background: #fff; }
+
+  @media (max-width: 480px) {
+    .bio-cta { align-self: stretch; justify-content: center; }
+  }
+
   @media (max-width: 820px) {
     .bio-layout {
       grid-template-columns: 1fr;
@@ -467,4 +507,6 @@ const images = bio.images?.length
       transition: none;
     }
   }
+
+    .bio-section[hidden] { display: none; }
 </style>

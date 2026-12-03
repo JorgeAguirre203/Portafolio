@@ -12,6 +12,7 @@ export const site = {
     eyebrow: '01 — BIOGRAFÍA',
     title: 'Sobre mí',
     subtitle: 'Fotos que tome de mi ciudad.',
+    cta: { label: 'Más allá de lo profesional', href: '#mas-sobre-mi' },
     // Agrega aquí todas las fotos que quieras mostrar (guárdalas en public/images/)
     images: [
       {
@@ -27,7 +28,7 @@ export const site = {
       {
         src: '/images/Camion.jpg',
         alt: 'Entorno de trabajo e infraestructura',
-       caption: 'Los Mochis, Sinaloa · México'
+        caption: 'Los Mochis, Sinaloa · México'
       }
     ],
     paragraphs: [
@@ -40,6 +41,36 @@ export const site = {
       { label: 'Especialidad', value: 'Backend, Web & Datos' },
       { label: 'Ubicación', value: 'Los Mochis, Sinaloa' },
       { label: 'Modalidad', value: 'Remoto / Presencial' }
+    ]
+  },
+
+
+  more: {
+    eyebrow: '02 — MÁS SOBRE MÍ',
+    title: 'Más allá del código',
+    subtitle: 'Lo que hago cuando no estoy frente a una terminal, y cómo eso se refleja en mi trabajo.',
+    paragraphs: [
+      'Me considero una persona muy calmada y extremadamente paciente, cuando no estoy con amigos o pareja me gusta trabajar y hacer ejercicio, suelo mantener mi mente ocupada ya que es para mi una necesidad el estar haciendo algo productivo siempre que me es posible.',
+
+      'En cuanto a mis hobbies podria decirse que tengo dos muy marcados: El gimnasio y el arte. Me gusta mantenerme en forma y al mismo tiempo explorar mi creatividad a través del dibujo y la pintura.',
+      'Como extra se podria decir que tengo un gusto especial por las motocicletas disfruto el manejar la mia y espero poder adquirir mas en un futuro.'
+    ],
+        musicTitle: 'Mi música',
+    musicSubtitle: 'Fragmentos de canciones que me acompañan.',
+    // Guarda los audios en public/audio/ y pon la ruta en src.
+    // start y end son los segundos del fragmento que se reproduce.
+    songs: [
+      { title: 'Mi canción', artist: 'Artista', src: '/audio/tiger.mp3', start: 45, end: 75 },
+      { title: '[Nombre de la canción]', artist: '[Artista]', src: '', start: 0, end: 30 },
+      { title: '[Nombre de la canción]', artist: '[Artista]', src: '', start: 0, end: 30 }
+    ],
+    gallery: [
+      { src: '/images/Arboles.jpg', alt: 'Árboles en una calle de Los Mochis', tag: 'Fotografía', title: 'Mi ciudad', text: 'Salidas con la cámara del celular.' },
+      { src: '/images/Camion.jpg', alt: 'Camión urbano en Los Mochis', tag: 'Fotografía', title: 'Detalles urbanos', text: 'Escenas cotidianas de Los Mochis.' },
+      { src: '/images/Banqueta.jpg', alt: 'Banqueta mojada con flores rojas', tag: 'Fotografía', title: 'Días de lluvia', text: 'Mi clima favorito para salir a caminar.' },
+      { src: '', alt: '', tag: 'Hobby', title: '[Tu hobby]', text: '[Una línea sobre por qué te gusta.]' },
+      { src: '', alt: '', tag: 'Yo', title: '[Una foto tuya]', text: '[En el trabajo, con tu equipo o en un evento.]' },
+      { src: '', alt: '', tag: 'Comunidad', title: '[Algo que te represente]', text: '[Un viaje, un club, un voluntariado...]' }
     ]
   },
 
@@ -75,7 +106,7 @@ export const site = {
     }
   ],
   projectsMeta: {
-    eyebrow: '02 — PROYECTOS',
+    eyebrow: '03 — PROYECTOS',
     title: 'Proyectos destacados',
     subtitle: 'Haz clic en cualquiera de los proyectos para ver su demostración completa, galería e información técnica.'
   },
