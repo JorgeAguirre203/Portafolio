@@ -180,8 +180,8 @@ export const site = {
       video: '',
       poster: '/images/Proyectos/JE.jpeg',
       gallery: [
-        '',
-        ''
+        '/images/Proyectos/JE1.jpg',
+        '/images/Proyectos/JE2.jpg',
       ],
       tags: ['Astro', 'TypeScript', 'Javascript', 'WEB'],
       link: 'https://github.com/JorgeAguirre203/JE.Solutions'
