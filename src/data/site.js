@@ -208,7 +208,7 @@ export const site = {
         '/images/Proyectos/Sistemas_4.jpg'
       ],
       tags: ['Angular', 'TypeScript', 'HTML', 'CSS'],
-      link: 'https://github.com/JorgeAguirre203'
+      link: 'https://github.com/JorgeAguirre203/Scripts_Admin_Sistemas_L-W'
     }
   ],
 
