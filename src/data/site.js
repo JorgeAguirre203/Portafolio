@@ -151,11 +151,11 @@ export const site = {
         'Backend asíncrono en Python con FastAPI y persistencia en MySQL 8.',
         'Visualización de aforo vehicular y estadísticas por franja horaria en React.'
       ],
-      video: '',
+      video: '/videos/App recortada.mp4',
       poster: '',
       gallery: [
-        '',
-        ''
+        '/images/vial2.jpg',
+        '/images/vial.jpg'
       ],
       tags: ['Python', 'FastAPI', 'React', 'MySQL', 'YOLO'],
       link: 'https://github.com/EdrikCamacho/TesisProject'
@@ -175,7 +175,7 @@ export const site = {
         'Compatible con flujos de administración híbridos en Linux y Windows Server.'
       ],
       video: '',
-      poster: '',
+      poster: '/images/JE.jpeg',
       gallery: [
         '',
         ''
