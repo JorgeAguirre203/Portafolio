@@ -161,27 +161,27 @@ export const site = {
       link: 'https://github.com/EdrikCamacho/TesisProject'
     },
     {
-      id: 'dns-scripts',
+      id: 'JE-SOLUTIONS',
       year: '2026',
-      category: 'Infraestructura & SysAdmin',
-      title: 'DNS Scripts & Automatización',
-      shortDescription:
-        'Colección de scripts en PowerShell y Bash para despliegue y administración automatizada de servidores DNS.',
-      description:
-        'Conjunto de herramientas y scripts diseñados para automatizar el aprovisionamiento, configuración de zonas directas e inversas, validación de registros y mantenimiento de servicios DNS en entornos Windows Server y Linux.',
-      highlights: [
-        'Automatización repetible de zonas DNS y registros A, CNAME y PTR.',
-        'Validación de sintaxis, resolución y estado del servicio desde consola.',
-        'Compatible con flujos de administración híbridos en Linux y Windows Server.'
-      ],
+      category: 'Desarrollo Web',
+      title: 'Sitio Web Corporativo — JE Solutions',
+     shortDescription:
+    'Página web desarrollada en Astro con el objetivo de agilizar la consulta de información de la empresa y su catálogo de servicios.',
+  description:
+    'Este proyecto representó mi primer acercamiento a Astro, el mismo framework con el que construí mi portafolio. Gracias a su arquitectura orientada al rendimiento, logré desarrollar un sitio web rápido, ligero y totalmente responsivo, consolidando en el proceso el uso de tecnologías modernas como Tailwind CSS y TypeScript.',
+  highlights: [
+    'Desarrollo con Astro para tiempos de carga ultrarrápidos y óptimo SEO.',
+    'Diseño responsivo y moderno estilizado con Tailwind CSS.',
+    'Código tipado y estructurado con TypeScript para facilitar el mantenimiento.'
+  ],
       video: '',
       poster: '/images/JE.jpeg',
       gallery: [
         '',
         ''
       ],
-      tags: ['PowerShell', 'Linux', 'DNS', 'Bash'],
-      link: 'https://github.com/JorgeAguirre203/dns-scripts'
+      tags: ['Astro', 'TypeScript', 'Javascript', 'WEB'],
+      link: 'https://github.com/JorgeAguirre203/JE.Solutions'
     },
     {
       id: 'herman-learnee',
