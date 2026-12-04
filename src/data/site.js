@@ -207,7 +207,7 @@ export const site = {
         '/images/Proyectos/Sistemas_3.jpg',
         '/images/Proyectos/Sistemas_4.jpg'
       ],
-      tags: ['Angular', 'TypeScript', 'HTML', 'CSS'],
+      tags: ['HTTPS', 'FTP', 'SSH', 'BASH', 'PowerShell', 'Linux', 'Windows','DOCKER','PostgreSQL'],
       link: 'https://github.com/JorgeAguirre203/Scripts_Admin_Sistemas_L-W'
     }
   ],
