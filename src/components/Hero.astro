@@ -1,9 +1,6 @@
 
 ---
 import { site } from '../data/site.js';
-
-const github = 'https://github.com/JorgeAguirre203';
-
 const themes = [
   { id: 'minimal', name: 'MINIMAL', color: '#2c7bb0' },
   { id: 'neo', name: 'NEOBRUTALISMO', color: '#ff5ca8' },
@@ -19,8 +16,8 @@ const themes = [
   <div class="stage" data-themes={JSON.stringify(themes)}>
     <canvas
       tabindex="0"
-      role="button"
-      aria-label="Explora la espiral 3D. Pasa el cursor sobre los segmentos y haz clic para seleccionar un diseño."
+      role="group"
+      aria-label="Selector de cinco estilos visuales. Utiliza las flechas para explorar y Enter o Espacio para seleccionar."
     ></canvas>
 
     <div class="hole">
@@ -45,7 +42,13 @@ const themes = [
     <div class="actions">
       <a class="btn" href="#proyectos">Ver proyectos</a>
       <a class="link" href={`mailto:${site.email}`}>Escribirme</a>
-      <a class="link" href={github} target="_blank" rel="noopener noreferrer">
+
+      <a
+        class="link"
+        href="https://github.com/JorgeAguirre203"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         GitHub
       </a>
     </div>
@@ -53,340 +56,15 @@ const themes = [
 </section>
 
 <script>
-  import * as THREE from 'three';
-  import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+  import { initHero3D } from '../scripts/hero3d';
 
-  const stage = document.querySelector('.stage') as HTMLElement;
-  const canvas = stage.querySelector('canvas') as HTMLCanvasElement;
+  const stage = document.querySelector<HTMLElement>('.stage');
 
-  const themes = JSON.parse(stage.dataset.themes as string);
+  if (stage) {
+    const cleanup = initHero3D(stage);
 
-  const labelNumber = stage.querySelector('.label-number') as HTMLElement;
-  const labelName = stage.querySelector('.label-name') as HTMLElement;
-  const labelAction = stage.querySelector('.label-action') as HTMLElement;
-
-  let current = 0;
-  let hover = -1;
-
-  function updateLabel(index: number, selected = false) {
-    const theme = themes[index];
-
-    labelNumber.textContent = String(index + 1).padStart(2, '0');
-    labelName.textContent = theme.name;
-    labelName.style.color = theme.color;
-
-    labelAction.textContent = selected
-      ? 'ESTILO ACTUAL'
-      : 'CLIC PARA SELECCIONAR';
-  }
-
-  function applyTheme(index: number) {
-    if (index < 0 || index >= themes.length) return;
-
-    current = index;
-    document.documentElement.dataset.theme = themes[index].id;
-
-    updateLabel(index, true);
-    stage.dispatchEvent(new CustomEvent('themechange'));
-  }
-
-  applyTheme(0);
-
-  try {
-    initScene();
-  } catch (error) {
-    console.error('No se pudo inicializar la espiral 3D:', error);
-  }
-
-  function initScene() {
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: true,
-      alpha: true,
-    });
-
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-
-    const scene = new THREE.Scene();
-
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(
-      new RoomEnvironment(),
-      0.04
-    ).texture;
-
-    // Cámara más alejada para permitir la expansión completa.
-    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 80);
-    camera.position.z = 15;
-
-    const tilt = new THREE.Group();
-    const spin = new THREE.Group();
-
-    tilt.add(spin);
-    scene.add(tilt);
-
-    // Materiales de los cinco estilos.
-    const materials = themes.map(
-      (theme: any) =>
-        new THREE.MeshStandardMaterial({
-          color: theme.color,
-          metalness: 0.75,
-          roughness: 0.25,
-          emissive: theme.color,
-          emissiveIntensity: 0,
-        })
-    );
-
-    const geometry = new THREE.SphereGeometry(1, 40, 24);
-
-    const TOTAL_PETALS = 30;
-    const PETALS_PER_THEME = TOTAL_PETALS / themes.length;
-
-    const petals: THREE.Mesh[] = [];
-
-    const segments: {
-      pivot: THREE.Group;
-      angle: number;
-      theme: number;
-      index: number;
-    }[] = [];
-
-    // Construcción de la espiral.
-    for (let i = 0; i < TOTAL_PETALS; i++) {
-      const angle = (i / TOTAL_PETALS) * Math.PI * 2;
-
-      const themeIndex = Math.floor(i / PETALS_PER_THEME);
-      const localIndex = i % PETALS_PER_THEME;
-
-      const pivot = new THREE.Group();
-
-      pivot.position.set(
-        Math.cos(angle) * 2.2,
-        Math.sin(angle) * 2.2,
-        0
-      );
-
-      pivot.rotation.z = angle;
-
-      const petal = new THREE.Mesh(
-        geometry,
-        materials[themeIndex]
-      );
-
-      petal.rotation.x = 0.95;
-      petal.scale.set(0.62, 0.07, 0.95);
-
-      petal.userData = {
-        theme: themeIndex,
-      };
-
-      pivot.add(petal);
-      spin.add(pivot);
-
-      petals.push(petal);
-
-      segments.push({
-        pivot,
-        angle,
-        theme: themeIndex,
-        index: localIndex,
-      });
-    }
-
-    // Detección precisa del segmento bajo el cursor.
-    const raycaster = new THREE.Raycaster();
-    const pointer = new THREE.Vector2();
-
-    let targetX = 0;
-    let targetY = 0;
-    let rotationVelocity = 0;
-
-    function getThemeAtPointer(event: PointerEvent | MouseEvent) {
-      const rect = canvas.getBoundingClientRect();
-
-      pointer.set(
-        ((event.clientX - rect.left) / rect.width) * 2 - 1,
-        -((event.clientY - rect.top) / rect.height) * 2 + 1
-      );
-
-      targetX = pointer.x;
-      targetY = pointer.y;
-
-      raycaster.setFromCamera(pointer, camera);
-
-      const intersections = raycaster.intersectObjects(petals);
-
-      if (intersections.length === 0) return -1;
-
-      return intersections[0].object.userData.theme as number;
-    }
-
-    function previewTheme(index: number) {
-      if (index === hover) return;
-
-      hover = index;
-
-      if (index >= 0) {
-        updateLabel(index, false);
-        canvas.style.cursor = 'pointer';
-      } else {
-        updateLabel(current, true);
-        canvas.style.cursor = 'grab';
-      }
-    }
-
-    canvas.addEventListener('pointermove', (event) => {
-      previewTheme(getThemeAtPointer(event));
-    });
-
-    canvas.addEventListener('pointerleave', () => {
-      previewTheme(-1);
-      targetX = 0;
-      targetY = 0;
-    });
-
-    canvas.addEventListener('click', (event) => {
-      const index = getThemeAtPointer(event);
-
-      if (index >= 0) {
-        applyTheme(index);
-        previewTheme(-1);
-        rotationVelocity = 0.13;
-      }
-    });
-
-    // Soporte de teclado.
-    let keyboardIndex = 0;
-
-    canvas.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-        event.preventDefault();
-        keyboardIndex = (keyboardIndex + 1) % themes.length;
-        previewTheme(keyboardIndex);
-      }
-
-      if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-        event.preventDefault();
-        keyboardIndex = (keyboardIndex - 1 + themes.length) % themes.length;
-        previewTheme(keyboardIndex);
-      }
-
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-
-        if (hover >= 0) {
-          applyTheme(hover);
-          previewTheme(-1);
-        }
-      }
-    });
-
-    stage.addEventListener('themechange', () => {
-      rotationVelocity = 0.1;
-    });
-
-    // Adaptación a diferentes tamaños de pantalla.
-    const resize = () => {
-      const width = stage.clientWidth;
-      const height = stage.clientHeight;
-
-      renderer.setSize(width, height, false);
-
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
-    };
-
-    const observer = new ResizeObserver(resize);
-    observer.observe(stage);
-
-    resize();
-
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-
-    // Animación principal.
-    renderer.setAnimationLoop(() => {
-      if (!reducedMotion) {
-        spin.rotation.z += 0.003 + rotationVelocity;
-        rotationVelocity *= 0.95;
-      }
-
-      tilt.rotation.x +=
-        (0.55 - targetY * 0.25 - tilt.rotation.x) * 0.045;
-
-      tilt.rotation.y +=
-        (targetX * 0.35 - tilt.rotation.y) * 0.045;
-
-      // Iluminación de cada estilo.
-      materials.forEach((material: any, index: number) => {
-        const targetIntensity =
-          index === hover ? 0.85 :
-          index === current ? 0.5 :
-          0.02;
-
-        material.emissiveIntensity +=
-          (targetIntensity - material.emissiveIntensity) * 0.09;
-      });
-
-      // Separación física de los segmentos al pasar el cursor.
-      segments.forEach((segment) => {
-        const isHovered = segment.theme === hover;
-        const isCurrent = segment.theme === current;
-
-        const targetRadius = isHovered
-          ? 3.05
-          : isCurrent
-            ? 2.28
-            : 2.15;
-
-        const fan = isHovered
-          ? (segment.index - (PETALS_PER_THEME - 1) / 2) * 0.15
-          : 0;
-
-        const x =
-          Math.cos(segment.angle) * targetRadius -
-          Math.sin(segment.angle) * fan;
-
-        const y =
-          Math.sin(segment.angle) * targetRadius +
-          Math.cos(segment.angle) * fan;
-
-        const z = isHovered
-          ? (segment.index - 2.5) * 0.055
-          : 0;
-
-        segment.pivot.position.x +=
-          (x - segment.pivot.position.x) * 0.095;
-
-        segment.pivot.position.y +=
-          (y - segment.pivot.position.y) * 0.095;
-
-        segment.pivot.position.z +=
-          (z - segment.pivot.position.z) * 0.095;
-
-        const petal = segment.pivot.children[0] as THREE.Mesh;
-
-        const targetScale = isHovered
-          ? 1.22
-          : isCurrent
-            ? 1.08
-            : 1;
-
-        const scale = petal.scale.x / 0.62;
-
-        const nextScale =
-          scale + (targetScale - scale) * 0.12;
-
-        petal.scale.set(
-          0.62 * nextScale,
-          0.07 * nextScale,
-          0.95 * nextScale
-        );
-      });
-
-      renderer.render(scene, camera);
+    document.addEventListener('astro:before-swap', cleanup, {
+      once: true,
     });
   }
 </script>
@@ -424,7 +102,6 @@ const themes = [
     box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.18);
   }
 
-  /* Escenario ampliado para la espiral 3D. */
   .stage {
     position: relative;
     width: min(96vw, 78svh, 820px);
@@ -474,7 +151,6 @@ const themes = [
     color: var(--muted);
   }
 
-  /* Indicador flotante. */
   .theme-label {
     position: absolute;
     z-index: 3;
@@ -629,6 +305,14 @@ const themes = [
 
     .label-action {
       display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .theme-label,
+    .label-name,
+    .btn {
+      transition: none;
     }
   }
 </style>
