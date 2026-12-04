@@ -61,16 +61,16 @@ export const site = {
     // start y end son los segundos del fragmento que se reproduce.
     songs: [
       { title: 'Eye of The Tiger', artist: 'Survivor', cover: '/images/eye-tiger.jpg', src: '/audio/tiger.mp3', start: 45, end: 75 },
-      { title: '[Nombre de la canción]', artist: '[Artista]', cover: '/images/ruminee.jpg', src: '/audio/RUMINE.mp3', start: 45, end: 75 },
-      { title: '[Nombre de la canción]', artist: '[Artista]', cover: '/images/muralla.jpg', src: '/audio/murallaverde.mp3', start: 45, end: 75 }
+      { title: 'R U MINE?', artist: 'Artic Monkeys', cover: '/images/ruminee.jpg', src: '/audio/RUMINE.mp3', start: 45, end: 75 },
+      { title: 'La muralla verde', artist: 'Los enanitos verdes', cover: '/images/muralla.jpg', src: '/audio/murallaverde.mp3', start: 45, end: 75 }
     ],
     gallery: [
-      { src: '', alt: 'Árboles en una calle de Los Mochis', tag: 'Fotografía', title: 'Mi ciudad', text: 'Salidas con la cámara del celular.' },
-      { src: '', alt: 'Camión urbano en Los Mochis', tag: 'Fotografía', title: 'Detalles urbanos', text: 'Escenas cotidianas de Los Mochis.' },
-      { src: '', alt: 'Banqueta mojada con flores rojas', tag: 'Fotografía', title: 'Días de lluvia', text: 'Mi clima favorito para salir a caminar.' },
-      { src: '', alt: '', tag: 'Hobby', title: '[Tu hobby]', text: '[Una línea sobre por qué te gusta.]' },
+      
+      { src: '/images/Brad.jpg', alt: 'Camión urbano en Los Mochis', tag: 'Fotografía', title: 'Detalles urbanos', text: 'Escenas cotidianas de Los Mochis.' },
+      { src: '/images/Moto.jpg', alt: 'Banqueta mojada con flores rojas', tag: 'Fotografía', title: 'Días de lluvia', text: 'Mi clima favorito para salir a caminar.' },
+      { src: '/images/Arte.jpg', alt: '', tag: 'Hobby', title: '[Tu hobby]', text: '[Una línea sobre por qué te gusta.]' },
       { src: '/images/Yo.jpg', alt: '', tag: 'Yo', title: '[Una foto tuya]', text: '[En el trabajo, con tu equipo o en un evento.]' },
-      { src: '', alt: '', tag: 'Comunidad', title: '[Algo que te represente]', text: '[Un viaje, un club, un voluntariado...]' }
+      { src: '/images/thor.jpg', alt: '', tag: 'Familia', title: 'Mi mascota', text: 'Mi fiel acompañante ' }
     ]
   },
 
