@@ -7,6 +7,9 @@ export const site = {
 
   email: 'mainkindred823@gmail.com',
   github: 'https://github.com/JorgeAguirre203',
+  // Número en formato internacional, sin +, espacios ni guiones (52 = México)
+  whatsapp: '526682410790',
+  whatsappMessage: 'Hola Jorge, vi tu portafolio y me gustaría contactarte.',
 
   bio: {
     eyebrow: '01 — BIOGRAFÍA',
