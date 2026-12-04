@@ -3,7 +3,7 @@
 
 Portafolio personal de, ingeniero de software. Está construido con [Astro](https://astro.build) y [Three.js](https://threejs.org), y presenta mi perfil, mis proyectos y un poco de lo que hago fuera del código.
 
-Pagina de deployment: https://portafolio-jes-olutions.vercel.app/#sobre-mi
+Pagina de deployment: https://portafolio-jes-olutions.vercel.app/
 
 
 ## ✨ Características
