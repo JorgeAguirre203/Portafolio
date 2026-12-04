@@ -6,7 +6,7 @@ Portafolio personal de, ingeniero de software. Está construido con [Astro](http
 Pagina de deployment: https://portafolio-jes-olutions.vercel.app/
 
 
-## ✨ Características
+##  Características
 
 - **Hero 3D interactivo:** una espiral en Three.js donde el visitante elige entre 5 estilos visuales para toda la página: *Minimal*, *Neobrutalismo*, *Y2K*, *Terminal* y *Editorial*. Cada estilo cambia colores, tipografías, bordes y sombras mediante variables CSS (`data-theme`).
 - **Sección "Sobre mí"** con galería de fotos, datos clave y biografía.
@@ -16,7 +16,7 @@ Pagina de deployment: https://portafolio-jes-olutions.vercel.app/
 - **Contacto directo** por WhatsApp con mensaje prellenado.
 - Responsivo y con soporte para `prefers-reduced-motion`.
 
-## 🛠️ Tecnologías
+##  Tecnologías
 
 | Área | Herramientas |
 | --- | --- |
@@ -25,7 +25,7 @@ Pagina de deployment: https://portafolio-jes-olutions.vercel.app/
 | Lenguajes | TypeScript, JavaScript, HTML, CSS |
 | Tipografías | Google Fonts (Bricolage Grotesque, Hanken Grotesk, Space Grotesk, Orbitron, JetBrains Mono, Fraunces) |
 
-## 🚀 Empezar
+##  Empezar
 
 ### Requisitos
 
@@ -54,7 +54,7 @@ npm run dev
 | `npm run build` | Genera la versión de producción en `dist/` |
 | `npm run preview` | Previsualiza localmente el build de producción |
 
-## 📁 Estructura del proyecto
+##  Estructura del proyecto
 
 ```text
 .
@@ -78,7 +78,7 @@ npm run dev
 └── package.json
 ```
 
-## ✏️ Personalización
+##  Personalización
 
 Para adaptar el portafolio a tu propio contenido, edita `src/data/site.js`:
 
@@ -90,7 +90,7 @@ Para adaptar el portafolio a tu propio contenido, edita `src/data/site.js`:
 
 Para añadir un estilo visual nuevo, define sus variables en `src/pages/index.astro` bajo `:root[data-theme='nombre']` y agrégalo a la lista `themes` de `Hero.astro`.
 
-## 📂 Proyectos destacados
+##  Proyectos destacados
 
 | Proyecto | Tecnologías | Repositorio |
 | --- | --- | --- |
