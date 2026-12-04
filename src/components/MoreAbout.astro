@@ -27,6 +27,40 @@ const { more } = site;
       <h3 class="more-music-title">{more.musicTitle ?? 'Mi música'}</h3>
       {more.musicSubtitle && <p class="more-music-sub">{more.musicSubtitle}</p>}
 
+      <div class="m3d" data-m3d hidden>
+        <div class="m3d-stage">
+          <canvas tabindex="0" role="group" aria-label="Canciones en 3D. Usa las flechas del teclado para elegir y Enter para reproducir."></canvas>
+
+          <button type="button" class="m3d-arrow m3d-l" data-m3d-prev aria-label="Canción anterior">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+          </button>
+          <button type="button" class="m3d-arrow m3d-r" data-m3d-next aria-label="Canción siguiente">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+          </button>
+        </div>
+
+        <div class="m3d-bar">
+          <div class="m3d-info" aria-live="polite">
+            <strong data-m3d-title></strong>
+            <span data-m3d-artist></span>
+          </div>
+          <button type="button" class="m3d-play" data-m3d-play aria-label="Reproducir">
+            <svg class="m3d-i-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" />
+            </svg>
+            <svg class="m3d-i-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="5" width="4" height="14" rx="1" />
+              <rect x="14" y="5" width="4" height="14" rx="1" />
+            </svg>
+          </button>
+          <div class="m3d-prog-row">
+            <span class="m3d-count" data-m3d-count>1 / 1</span>
+            <div class="m3d-prog"><i data-m3d-prog></i></div>
+            <span class="m3d-time" data-m3d-time></span>
+          </div>
+        </div>
+      </div>
+
       <ul class="more-songs">
               {(more.songs ?? []).map((song) => (
           <li
@@ -73,35 +107,74 @@ const { more } = site;
     </div>
   </div>
 
-  <div class="more-gallery">
-    {more.gallery.map((item) =>
-      item.src ? (
-        <button
-          type="button"
-          class="more-tile"
-          data-full={item.src}
-          data-alt={item.alt}
-          data-title={item.title}
-          data-text={item.text}
-          aria-label={`Ampliar foto: ${item.title}`}
-        >
-          <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
-          <span class="more-cap">
-            {item.tag && <small>{item.tag}</small>}
-            <strong>{item.title}</strong>
-            <em>{item.text}</em>
-          </span>
+  <div class="more-deck-layout" data-more-deck>
+    <div class="more-deck-col">
+      <div class="more-deck" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Galería de fotos">
+        {more.gallery.map((item, idx) =>
+          item.src ? (
+            <button
+              type="button"
+              class="more-card"
+              style={`--bg: url('${item.src}')`}
+              data-card-index={idx}
+              data-full={item.src}
+              data-alt={item.alt}
+              data-title={item.title}
+              data-text={item.text}
+              data-tag={item.tag}
+              aria-label={`Foto: ${item.title}`}
+            >
+              <img src={item.src} alt={item.alt} loading="eager" decoding="async" draggable="false" />
+            </button>
+          ) : (
+            <div
+              class="more-card more-empty"
+              data-card-index={idx}
+              data-title={item.title}
+              data-text={item.text}
+              data-tag={item.tag}
+            >
+              <span class="more-cap">
+                {item.tag && <small>{item.tag}</small>}
+                <strong>{item.title}</strong>
+                <em>{item.text}</em>
+              </span>
+            </div>
+          )
+        )}
+      </div>
+    </div>
+
+    <div class="more-info" aria-live="polite">
+      <span class="more-info-tag" data-info-tag></span>
+      <h3 class="more-info-title" data-info-title></h3>
+      <p class="more-info-text" data-info-text></p>
+
+      <div class="more-controls" role="group" aria-label="Navegar fotografías">
+        <button type="button" class="more-btn" data-prev aria-label="Foto anterior" title="Anterior">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
         </button>
-      ) : (
-        <div class="more-tile more-empty">
-          <span class="more-cap">
-            {item.tag && <small>{item.tag}</small>}
-            <strong>{item.title}</strong>
-            <em>{item.text}</em>
-          </span>
-        </div>
-      )
-    )}
+        <span class="more-counter" data-counter>1 / {more.gallery.length}</span>
+        <button type="button" class="more-btn" data-next aria-label="Foto siguiente" title="Siguiente">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+        </button>
+      </div>
+
+      <ul class="more-thumbs" aria-label="Elegir foto">
+        {more.gallery.map((item, idx) => (
+          <li>
+            <button
+              type="button"
+              class="more-thumb"
+              data-thumb={idx}
+              aria-label={`Ir a la foto ${idx + 1}: ${item.title}`}
+            >
+              {item.src ? <img src={item.src} alt="" loading="lazy" decoding="async" draggable="false" /> : <span aria-hidden="true">{idx + 1}</span>}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
   </div>
 
   <dialog class="more-lightbox" aria-label="Foto ampliada">
@@ -199,6 +272,20 @@ const { more } = site;
 
   audio.onended = stop;
 
+  // ───────── Mi música en 3D (se carga al verse) ─────────
+  const music = document.querySelector<HTMLElement>('.more-music');
+  if (music && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        import('../scripts/music3d').then((m) => m.initMusic3D(music)).catch(() => {});
+      },
+      { rootMargin: '200px' }
+    );
+    io.observe(music);
+  }
+
   // ───────── Intercambio de secciones ─────────
   if (bio && more) {
     const sync = (scroll = false) => {
@@ -216,17 +303,113 @@ const { more } = site;
     window.addEventListener('hashchange', () => sync(true));
   }
 
+  // ───────── Mazo de tarjetas ─────────
+  document.querySelectorAll<HTMLElement>('[data-more-deck]').forEach((root) => {
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('.more-card'));
+    if (!cards.length) return;
+
+    const stage = root.querySelector<HTMLElement>('.more-deck')!;
+    const info = root.querySelector<HTMLElement>('.more-info')!;
+    const thumbs = Array.from(root.querySelectorAll<HTMLElement>('[data-thumb]'));
+    const total = cards.length;
+    let current = 0;
+
+    const set = (sel: string, value: string) => {
+      const el = root.querySelector<HTMLElement>(sel);
+      if (el) el.textContent = value;
+    };
+
+    const render = () => {
+      cards.forEach((card, i) => {
+        const rel = (i - current + total) % total;
+        card.classList.toggle('is-active', rel === 0);
+        card.dataset.stackPos = String(Math.min(rel, 4));
+        card.style.zIndex = String(total - rel);
+        card.tabIndex = rel === 0 ? 0 : -1;
+      });
+
+      thumbs.forEach((t, i) => t.classList.toggle('is-active', i === current));
+
+      const c = cards[current];
+      set('[data-info-tag]', c.dataset.tag || '');
+      set('[data-info-title]', c.dataset.title || '');
+      set('[data-info-text]', c.dataset.text || '');
+      set('[data-counter]', `${current + 1} / ${total}`);
+
+      info.classList.remove('is-swap');
+      void info.offsetWidth;
+      info.classList.add('is-swap');
+    };
+
+    const goTo = (i: number) => {
+      current = (i + total) % total;
+      render();
+    };
+
+    // Ajusta cada tarjeta a la proporción real de su foto, dentro del escenario
+    const fit = () => {
+      const maxW = stage.clientWidth - 16;
+      const maxH = stage.clientHeight - 16;
+      if (maxW <= 0 || maxH <= 0) return;
+
+      cards.forEach((card) => {
+        const img = card.querySelector('img');
+        if (!img || !img.naturalWidth) return;
+        const ratio = img.naturalWidth / img.naturalHeight;
+        const w = ratio > maxW / maxH ? maxW : maxH * ratio;
+        const h = ratio > maxW / maxH ? maxW / ratio : maxH;
+        card.style.width = `${Math.round(w)}px`;
+        card.style.height = `${Math.round(h)}px`;
+      });
+    };
+
+    cards.forEach((card) => card.querySelector('img')?.addEventListener('load', fit));
+    new ResizeObserver(fit).observe(stage);
+    fit();
+
+    root.querySelector('[data-prev]')?.addEventListener('click', () => goTo(current - 1));
+    root.querySelector('[data-next]')?.addEventListener('click', () => goTo(current + 1));
+    thumbs.forEach((t, i) => t.addEventListener('click', () => goTo(i)));
+
+    cards.forEach((card, i) => {
+      card.addEventListener('click', () => {
+        if (i !== current) goTo(i);
+        else card.dispatchEvent(new CustomEvent('open-photo'));
+      });
+    });
+
+    stage.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current + 1); }
+    });
+
+    // Deslizar con el dedo / arrastrar
+    let startX: number | null = null;
+    let moved = false;
+    stage.addEventListener('pointerdown', (e) => { startX = e.clientX; moved = false; });
+    stage.addEventListener('pointerup', (e) => {
+      if (startX === null) return;
+      const dx = e.clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 45) { moved = true; goTo(dx < 0 ? current + 1 : current - 1); }
+    });
+    // Si fue un arrastre, no lo trates como clic
+    stage.addEventListener('click', (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+
+    render();
+  });
+
   // ───────── Foto ampliada ─────────
   const dialog = document.querySelector<HTMLDialogElement>('.more-lightbox');
   if (dialog) {
     const img = dialog.querySelector<HTMLImageElement>('[data-lb-img]')!;
     const cap = dialog.querySelector<HTMLElement>('[data-lb-caption]')!;
 
-    document.querySelectorAll<HTMLButtonElement>('.more-tile[data-full]').forEach((tile) => {
-      tile.addEventListener('click', () => {
-        img.src = tile.dataset.full || '';
-        img.alt = tile.dataset.alt || '';
-        cap.textContent = [tile.dataset.title, tile.dataset.text].filter(Boolean).join(' · ');
+    document.querySelectorAll<HTMLElement>('.more-card[data-full]').forEach((card) => {
+      card.addEventListener('open-photo', () => {
+        img.src = card.dataset.full || '';
+        img.alt = card.dataset.alt || '';
+        cap.textContent = [card.dataset.title, card.dataset.text].filter(Boolean).join(' · ');
         dialog.showModal();
       });
     });
@@ -333,6 +516,143 @@ const { more } = site;
     font-size: 0.92rem;
     color: var(--muted);
   }
+
+  /* Discos flotantes en 3D: sin fondo propio, todo toma los tokens del estilo activo */
+  .more-music.has-3d .more-songs { display: none; }
+
+  .m3d { width: 100%; color: var(--ink); font-family: var(--fb); }
+  .m3d[hidden] { display: none; }
+
+  .m3d-stage { position: relative; width: 100%; aspect-ratio: 5 / 3.5; }
+
+  .m3d-stage canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: pan-y;
+    outline: none;
+  }
+
+  .m3d-stage canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 12px; }
+
+  .m3d-arrow {
+    position: absolute;
+    top: 46%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border-radius: var(--r);
+    border: 1px solid var(--line);
+    background: var(--bg-solid);
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    z-index: 2;
+  }
+
+  .m3d-l { left: 0; }
+  .m3d-r { right: 0; }
+  .m3d-arrow:hover:not(:disabled) { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--accent); }
+  .m3d-arrow:active:not(:disabled) { transform: translateY(-50%) scale(0.94); }
+  .m3d-arrow:disabled { opacity: 0.3; cursor: default; }
+  .m3d-arrow:focus-visible,
+  .m3d-play:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .m3d-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px 14px;
+    margin-top: 6px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: var(--bg-solid);
+    box-shadow: var(--sh);
+  }
+
+  .m3d-info { display: grid; gap: 1px; min-width: 0; }
+
+  .m3d-info strong {
+    font-family: var(--fd);
+    font-weight: var(--fw);
+    font-size: 1.04rem;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .m3d-info span {
+    font-size: 0.86rem;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .m3d-play {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border-radius: 50%;
+    border: var(--bd);
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    box-shadow: var(--sh);
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.18s ease;
+  }
+
+  .m3d-play:hover:not(:disabled) { filter: brightness(1.1); }
+  .m3d-play:active:not(:disabled) { transform: scale(0.95); }
+  .m3d-play:disabled { opacity: 0.4; cursor: not-allowed; }
+  .m3d-i-pause { display: none; }
+  .m3d[data-playing='true'] .m3d-i-play { display: none; }
+  .m3d[data-playing='true'] .m3d-i-pause { display: block; }
+
+  .m3d-prog-row { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; }
+
+  .m3d-prog { flex: 1; height: 5px; border-radius: 5px; background: var(--line); overflow: hidden; }
+  .m3d-prog i { display: block; height: 100%; width: 0; background: var(--accent); }
+
+  .m3d-count,
+  .m3d-time {
+    font-size: 0.74rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Ajustes por estilo */
+  :global(:root[data-theme='neo']) .m3d-bar { border: var(--bd); border-radius: var(--r); }
+  :global(:root[data-theme='neo']) .m3d-arrow { border: var(--bd); box-shadow: 3px 3px 0 #111; }
+  :global(:root[data-theme='neo']) .m3d-play { border-radius: var(--r); }
+  :global(:root[data-theme='neo']) .m3d-prog { height: 8px; border: 2px solid #111; background: #fff; border-radius: 0; }
+
+  :global(:root[data-theme='y2k']) .m3d-bar {
+    border: var(--bd);
+    border-radius: var(--r);
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px);
+  }
+
+  :global(:root[data-theme='terminal']) .m3d-bar { border: var(--bd); border-radius: 0; }
+  :global(:root[data-theme='terminal']) .m3d-arrow { border: 1px solid var(--accent); color: var(--accent); }
+  :global(:root[data-theme='terminal']) .m3d-arrow:hover:not(:disabled) { background: var(--accent); color: #0a0f0b; }
+  :global(:root[data-theme='terminal']) .m3d-play { border-radius: 0; }
+  :global(:root[data-theme='terminal']) .m3d-prog { border-radius: 0; }
+  :global(:root[data-theme='terminal']) .m3d-prog i { border-radius: 0; }
+
+  :global(:root[data-theme='editorial']) .m3d-bar { border-radius: 2px; }
+  :global(:root[data-theme='editorial']) .m3d-play { border-radius: 2px; }
 
   .more-songs {
     list-style: none;
@@ -449,48 +769,178 @@ const { more } = site;
 
   .song.is-error .song-time { color: #c0392b; }
 
-  /* Mosaico: se repite cada 6 fotos */
-  .more-gallery {
+  /* Mazo de tarjetas (mismo estilo que "Sobre mí") */
+  .more-deck-layout {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    grid-auto-rows: clamp(120px, 14vw, 170px);
-    gap: 14px;
+    grid-template-columns: minmax(260px, 0.84fr) minmax(0, 1.16fr);
+    gap: clamp(32px, 5vw, 68px);
+    align-items: center;
   }
 
-  .more-tile {
+  .more-deck-col { padding-left: clamp(0px, 3vw, 36px); }
+
+  .more-deck {
     position: relative;
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 4 / 5;
+    perspective: 1100px;
+    padding: 8px;
+    box-sizing: border-box;
+  }
+
+  .more-deck:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 20px; }
+
+  .more-card {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: calc(100% - 16px);
+    height: calc(100% - 16px);
+    display: block;
     overflow: hidden;
     padding: 0;
     margin: 0;
     font: inherit;
     text-align: left;
     color: #fff;
-    border-radius: clamp(12px, 2vw, 20px);
-    border: 1px solid var(--line);
-    background: var(--bg-solid);
+    border-radius: clamp(12px, 2vw, 22px);
+    border: var(--bd);
     box-shadow: var(--sh);
-    grid-column: span 2;
-    grid-row: span 2;
+    background: #0e1116;
+    transform-origin: 50% 92%;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease, box-shadow 0.35s ease;
+    cursor: pointer;
+    user-select: none;
+    touch-action: pan-y;
   }
 
-  .more-tile:nth-child(6n + 1) { grid-column: span 3; grid-row: span 2; }
-  .more-tile:nth-child(6n + 2),
-  .more-tile:nth-child(6n + 3) { grid-column: span 3; grid-row: span 1; }
-
-  button.more-tile { cursor: zoom-in; }
-
-  .more-tile img {
-    position: absolute;
-    inset: 0;
+  /* Cada tarjeta toma la proporción de su foto (se calcula en el script), así no hay bordes */
+  .more-card img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
   }
 
-  button.more-tile:hover img { transform: scale(1.04); }
-  button.more-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  :global(:root[data-theme='minimal']) .more-card,
+  :global(:root[data-theme='editorial']) .more-card { border: 1px solid var(--line); }
+  :global(:root[data-theme='terminal']) .more-card { border-radius: 0; }
+
+  .more-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .more-card[data-stack-pos='0'] { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; cursor: zoom-in; }
+  .more-card[data-stack-pos='1'] { transform: translate3d(6px, -4px, 0) rotate(2.5deg) scale(0.975); opacity: 0.92; }
+  .more-card[data-stack-pos='2'] { transform: translate3d(-6px, -7px, 0) rotate(-2.5deg) scale(0.95); opacity: 0.82; }
+  .more-card[data-stack-pos='3'] { transform: translate3d(4px, -10px, 0) rotate(4deg) scale(0.925); opacity: 0.7; }
+  .more-card[data-stack-pos='4'] { transform: translate3d(0, -12px, 0) rotate(0deg) scale(0.9); opacity: 0; pointer-events: none; }
+
+  /* Hover: se abre el abanico */
+  .more-deck:hover .more-card[data-stack-pos='0'] { transform: translate3d(14px, -6px, 0) rotate(6deg) scale(1.01); }
+  .more-deck:hover .more-card[data-stack-pos='1'] { transform: translate3d(-16px, -10px, 0) rotate(-7deg) scale(0.985); opacity: 1; }
+  .more-deck:hover .more-card[data-stack-pos='2'] { transform: translate3d(-34px, -14px, 0) rotate(-14deg) scale(0.965); opacity: 1; }
+  .more-deck:hover .more-card[data-stack-pos='3'] { transform: translate3d(-48px, -16px, 0) rotate(-20deg) scale(0.945); opacity: 0.95; }
+
+  /* Panel de información */
+  .more-info { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0; }
+  .more-info.is-swap > .more-info-tag,
+  .more-info.is-swap > .more-info-title,
+  .more-info.is-swap > .more-info-text { animation: more-swap 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .more-info.is-swap > .more-info-title { animation-delay: 0.04s; }
+  .more-info.is-swap > .more-info-text { animation-delay: 0.08s; }
+
+  @keyframes more-swap {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .more-info-tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .more-info-title {
+    margin: 0;
+    font-family: var(--fd);
+    font-weight: var(--fw);
+    font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .more-info-text {
+    margin: 0;
+    max-width: 46ch;
+    font-size: clamp(1rem, 1.25vw, 1.08rem);
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .more-controls { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; }
+
+  .more-counter {
+    font-family: var(--fd);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    min-width: 38px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .more-btn {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--r);
+    border: 1px solid var(--line);
+    background: var(--bg-solid);
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .more-btn:hover { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--accent); transform: translateY(-1px); }
+  .more-btn:active { transform: translateY(0); }
+  .more-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  :global(:root[data-theme='neo']) .more-btn { border: var(--bd); box-shadow: 3px 3px 0 #111; }
+  :global(:root[data-theme='terminal']) .more-btn { border: 1px solid var(--accent); color: var(--accent); }
+  :global(:root[data-theme='terminal']) .more-btn:hover { background: var(--accent); color: #0a0f0b; }
+
+  /* Miniaturas */
+  .more-thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 0; padding: 0; list-style: none; }
+
+  .more-thumb {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 0;
+    border-radius: clamp(8px, 1.2vw, 12px);
+    border: 1px solid var(--line);
+    background: var(--bg-solid);
+    color: var(--muted);
+    font-size: 0.8rem;
+    cursor: pointer;
+    opacity: 0.55;
+    transition: opacity 0.2s ease, transform 0.2s ease, outline-color 0.2s ease;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+
+  .more-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .more-thumb:hover { opacity: 1; transform: translateY(-2px); }
+  .more-thumb.is-active { opacity: 1; outline-color: var(--accent); }
+  .more-thumb:focus-visible { opacity: 1; outline-color: var(--accent); }
+  :global(:root[data-theme='terminal']) .more-thumb { border-radius: 0; }
 
   .more-cap {
     position: absolute;
@@ -507,9 +957,10 @@ const { more } = site;
 
   /* Recuadro para rellenar (sin foto) */
   .more-empty {
+    display: grid;
+    place-items: center;
     border-style: dashed;
-    border-color: var(--muted);
-    background: transparent;
+    background: var(--bg-solid);
     color: var(--ink);
   }
 
@@ -564,25 +1015,22 @@ const { more } = site;
   .more-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
   /* Ajustes por tema */
-  :global(:root[data-theme='neo']) .more-tile { border: var(--bd); border-radius: var(--r); }
-  :global(:root[data-theme='terminal']) .more-tile,
   :global(:root[data-theme='terminal']) .more-lightbox { border-radius: 0; }
 
   @media (max-width: 820px) {
     .more-intro { grid-template-columns: 1fr; }
   }
 
-  @media (max-width: 640px) {
-    .more-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 190px; }
-    .more-tile,
-    .more-tile:nth-child(6n + 2),
-    .more-tile:nth-child(6n + 3) { grid-column: span 1; grid-row: span 1; }
-    .more-tile:nth-child(6n + 1),
-    .more-tile:nth-child(6n) { grid-column: span 2; }
+  @media (max-width: 820px) {
+    .more-deck-layout { grid-template-columns: 1fr; gap: 28px; }
+    .more-deck-col { padding-left: 0; }
+    .more-deck { max-width: 340px; margin: 0 auto; }
+    .more-info { align-items: center; text-align: center; }
+    .more-thumbs { justify-content: center; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .more-tile img { transition: none; }
-    button.more-tile:hover img { transform: none; }
+    .more-card, .more-thumb { transition: none; }
+    .more-info.is-swap > * { animation: none; }
   }
 </style>

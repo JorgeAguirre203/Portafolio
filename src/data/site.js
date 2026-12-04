@@ -65,12 +65,13 @@ export const site = {
       { title: 'La muralla verde', artist: 'Los enanitos verdes', cover: '/images/muralla.jpg', src: '/audio/murallaverde.mp3', start: 45, end: 75 }
     ],
     gallery: [
+      { src: '/images/thor.jpg', alt: '', tag: 'Familia', title: 'Mi mascota', text: 'Mi fiel acompañante ' },
+      { src: '/images/Brad.jpg', alt: 'Brad y bartolo ', tag: 'Familia', title: 'Sonrisas', text: 'Siempre felices' },
+     
+      { src: '/images/Arte.jpg', alt: '', tag: 'Arte', title: 'Mi principal hobby', text: 'Me encanta explorar mi creatividad a través del dibujo y la pintura.' },
+      { src: '/images/Yo.jpg', alt: '', tag: 'Yo', title: 'Gimnasio', text: 'Mantenerse en forma es una necesidad para mí.' }
       
-      { src: '/images/Brad.jpg', alt: 'Camión urbano en Los Mochis', tag: 'Fotografía', title: 'Detalles urbanos', text: 'Escenas cotidianas de Los Mochis.' },
-      { src: '/images/Moto.jpg', alt: 'Banqueta mojada con flores rojas', tag: 'Fotografía', title: 'Días de lluvia', text: 'Mi clima favorito para salir a caminar.' },
-      { src: '/images/Arte.jpg', alt: '', tag: 'Hobby', title: '[Tu hobby]', text: '[Una línea sobre por qué te gusta.]' },
-      { src: '/images/Yo.jpg', alt: '', tag: 'Yo', title: '[Una foto tuya]', text: '[En el trabajo, con tu equipo o en un evento.]' },
-      { src: '/images/thor.jpg', alt: '', tag: 'Familia', title: 'Mi mascota', text: 'Mi fiel acompañante ' }
+      
     ]
   },
 
