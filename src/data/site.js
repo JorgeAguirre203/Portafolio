@@ -19,17 +19,17 @@ export const site = {
     // Agrega aquí todas las fotos que quieras mostrar (guárdalas en public/images/)
     images: [
       {
-        src: '/images/Banqueta.jpg',
+        src: '/images/SobreMi/Banqueta.jpg',
         alt: 'Banqueta con árboles y flores rojas en un día lluvioso en Los Mochis, Sinaloa',
         caption: 'Los Mochis, Sinaloa · México'
       },
       {
-        src: '/images/Arboles.jpg',
+        src: '/images/SobreMi/Arboles.jpg',
         alt: 'Desarrollo de software y proyectos personales',
         caption: 'Los Mochis, Sinaloa · México'
       },
       {
-        src: '/images/Camion.jpg',
+        src: '/images/SobreMi/Camion.jpg',
         alt: 'Entorno de trabajo e infraestructura',
         caption: 'Los Mochis, Sinaloa · México'
       }
@@ -63,16 +63,16 @@ export const site = {
     // Guarda los audios en public/audio/ y pon la ruta en src.
     // start y end son los segundos del fragmento que se reproduce.
     songs: [
-      { title: 'Eye of The Tiger', artist: 'Survivor', cover: '/images/eye-tiger.jpg', src: '/audio/tiger.mp3', start: 45, end: 75 },
-      { title: 'R U MINE?', artist: 'Artic Monkeys', cover: '/images/ruminee.jpg', src: '/audio/RUMINE.mp3', start: 45, end: 75 },
-      { title: 'La muralla verde', artist: 'Los enanitos verdes', cover: '/images/muralla.jpg', src: '/audio/murallaverde.mp3', start: 45, end: 75 }
+      { title: 'Eye of The Tiger', artist: 'Survivor', cover: '/images/PortadasMusica/eye-tiger.jpg', src: '/audio/tiger.mp3', start: 45, end: 75 },
+      { title: 'R U MINE?', artist: 'Artic Monkeys', cover: '/images/PortadasMusica/ruminee.jpg', src: '/audio/RUMINE.mp3', start: 45, end: 75 },
+      { title: 'La muralla verde', artist: 'Los enanitos verdes', cover: '/images/PortadasMusica/muralla.jpg', src: '/audio/murallaverde.mp3', start: 45, end: 75 }
     ],
     gallery: [
-      { src: '/images/thor.jpg', alt: '', tag: 'Familia', title: 'Mi mascota', text: 'Mi fiel acompañante ' },
-      { src: '/images/Brad.jpg', alt: 'Brad y bartolo ', tag: 'Familia', title: 'Sonrisas', text: 'Siempre felices' },
+      { src: '/images/MasSobreMi/thor.jpg', alt: '', tag: 'Familia', title: 'Mi mascota', text: 'Mi fiel acompañante ' },
+      { src: '/images/MasSobreMi/Brad.jpg', alt: 'Brad y bartolo ', tag: 'Familia', title: 'Sonrisas', text: 'Siempre felices' },
      
-      { src: '/images/Arte.jpg', alt: '', tag: 'Arte', title: 'Mi principal hobby', text: 'Me encanta explorar mi creatividad a través del dibujo y la pintura.' },
-      { src: '/images/Yo.jpg', alt: '', tag: 'Yo', title: 'Gimnasio', text: 'Mantenerse en forma es una necesidad para mí.' }
+      { src: '/images/MasSobreMi/Arte.jpg', alt: '', tag: 'Arte', title: 'Mi principal hobby', text: 'Me encanta explorar mi creatividad a través del dibujo y la pintura.' },
+      { src: '/images/MasSobreMi/Yo.jpg', alt: '', tag: 'Yo', title: 'Gimnasio', text: 'Mantenerse en forma es una necesidad para mí.' }
       
       
     ]
@@ -132,10 +132,10 @@ export const site = {
         'Panel visual para monitoreo de solicitudes, descargas y logs en tiempo real.'
       ],
       video: '/videos/Inicio.mp4',
-      poster: '/images/Inicio.jpg',
+      poster: '/images/Proyectos/Inicio.jpg',
       gallery: [
-        '/images/Inicio.jpg',
-        '/images/tuto.jpg'
+        '/images/Proyectos/Inicio.jpg',
+        '/images/Proyectos/tuto.jpg'
       ],
       tags: ['C#', '.NET', 'SQL Server', 'HTML', 'CSS', 'JavaScript'],
       link: 'https://github.com/JorgeAguirre203/Sistema_De_Descarga_Masiva_SAT'
@@ -157,8 +157,8 @@ export const site = {
       video: '/videos/App recortada.mp4',
       poster: '',
       gallery: [
-        '/images/vial2.jpg',
-        '/images/vial.jpg'
+        '/images/Proyectos/vial2.jpg',
+        '/images/Proyectos/vial.jpg'
       ],
       tags: ['Python', 'FastAPI', 'React', 'MySQL', 'YOLO'],
       link: 'https://github.com/EdrikCamacho/TesisProject'
@@ -178,7 +178,7 @@ export const site = {
     'Código tipado y estructurado con TypeScript para facilitar el mantenimiento.'
   ],
       video: '',
-      poster: '/images/JE.jpeg',
+      poster: '/images/Proyectos/JE.jpeg',
       gallery: [
         '',
         ''
