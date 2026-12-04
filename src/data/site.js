@@ -187,24 +187,25 @@ export const site = {
       link: 'https://github.com/JorgeAguirre203/JE.Solutions'
     },
     {
-      id: 'herman-learnee',
-      year: '2026',
-      category: 'Plataforma Web',
-      title: 'Herman-Learnee',
+      id: 'Sistemas',
+      year: '2025',
+      category: 'Administración de Sistemas (Linux / Windows)',
+      title: 'Scripts de Administración de Sistemas (Linux / Windows)',
       shortDescription:
-        'Aplicación web interactiva en Angular para crear, organizar y explorar cursos de programación.',
+        'Colección modular de scripts en Bash y PowerShell para automatizar el despliegue, configuración y monitoreo de servicios de red.',
       description:
-        'Plataforma educativa orientada a desarrolladores donde los usuarios pueden estructurar rutas de aprendizaje, publicar módulos de programación y navegar por lecciones con una interfaz modular y responsiva.',
+        'Suite de herramientas de automatización diseñada para agilizar tareas de administración de sistemas y redes. Divide el ciclo de vida de cada servicio en módulos independientes de instalación, configuración, validación y monitoreo, centralizados mediante scripts orquestadores y librerías de utilidades.',
       highlights: [
-        'Arquitectura modular en Angular con componentes reutilizables y rutas dinámicas.',
-        'Flujo de creación, edición y filtrado de cursos por tecnología.',
-        'Interfaz limpia enfocada en legibilidad de contenido técnico.'
+        'Automatización integral de servicios de red críticos como DHCP, DNS (BIND), HTTP y FTP.',
+        'Arquitectura modular separada por fases (instalación, configuración, validación y pruebas) con orquestación centralizada.',
+        'Librerías compartidas para manejo de conexiones SSH y funciones auxiliares reutilizables en entornos Linux y Windows.'
       ],
       video: '',
-      poster: '',
+      poster: '/images/Proyectos/Sistemas.jpg',
       gallery: [
-        '',
-        ''
+        '/images/Proyectos/Sistemas_2.jpg',
+        '/images/Proyectos/Sistemas_3.jpg',
+        '/images/Proyectos/Sistemas_4.jpg'
       ],
       tags: ['Angular', 'TypeScript', 'HTML', 'CSS'],
       link: 'https://github.com/JorgeAguirre203'
